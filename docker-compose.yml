@@ -1,0 +1,24 @@
+services:
+  yard_sim:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: yard_inventory_drone:v0
+    container_name: yard_inventory_sim
+    shm_size: "1gb"
+    ports:
+      - "127.0.0.1:6080:6080"
+      - "127.0.0.1:14550:14550/udp"
+    environment:
+      - DISPLAY=:1
+      - SCREEN_RESOLUTION=1280x800x24
+      - LIBGL_ALWAYS_SOFTWARE=1
+      - PX4_SIM_MODEL=gz_x500_mono_cam_down
+      - PX4_GZ_WORLD=yard_inventory_world
+      - FOCAL_LENGTH_PX=540.0
+      - AUTO_LAUNCH_MISSION=1
+      - OPEN_DEBUG_VIEWER=1
+      - REBUILD_ON_START=0
+    volumes:
+      - ./docker_sim_out:/output
+    stop_grace_period: 10s

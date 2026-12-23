@@ -16,6 +16,7 @@ reconciliation_report.json
 flight_log.json
 build_v0_demo_out/
 build_v0_sdf_out/
+docker_sim_out/
 
 # IDE / OS
 .vscode/

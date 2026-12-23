@@ -1,0 +1,14 @@
+.git/
+.agent/
+__pycache__/
+*.py[cod]
+build/
+install/
+log/
+build_v0_demo_out/
+build_v0_sdf_out/
+docker_sim_out/
+de_bai_va_giai_phap_drone_kiem_ke_bai_xe.md
+yard_inventory_results.csv
+reconciliation_report.json
+flight_log.json

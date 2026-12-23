@@ -13,7 +13,30 @@ Package ROS 2 kiểm kê bãi đỗ xe bằng drone theo kịch bản **v0: bay 
 
 ---
 
-## 1. Chạy thử ngay trên Windows (không cần ROS 2 / Gazebo)
+## 1. Chạy giả lập 3D Gazebo + PX4 + ROS 2 ngay trên Windows bằng Docker (Khuyên dùng)
+
+Không cần cài WSL Ubuntu hay biên dịch PX4; chỉ cần bật **Docker Desktop**:
+```powershell
+docker compose up -d --build
+```
+- **Xem giao diện 3D Gazebo Harmonic & camera nhận diện trực tiếp trên trình duyệt:**
+  `http://localhost:6080/vnc.html?autoconnect=true&resize=scale`
+- **Theo dõi log bay theo thời gian thực:**
+  ```powershell
+  docker logs -f yard_inventory_sim
+  ```
+- **Xem kết quả kiểm kê tự động xuất ra máy Windows:**
+  - `docker_sim_out/yard_inventory_results.csv`
+  - `docker_sim_out/reconciliation_report.json`
+  - `docker_sim_out/flight_log.json`
+- **Dừng giả lập:**
+  ```powershell
+  docker compose down
+  ```
+
+---
+
+## 2. Chạy mô phỏng Python siêu nhẹ trên Windows (không cần Docker / 3D)
 ```powershell
 # Chạy toàn bộ 26 kiểm thử tự động
 python -m unittest discover -s tests -p "test_*.py" -v

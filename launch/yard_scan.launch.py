@@ -6,6 +6,7 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
 
 
 def generate_launch_description() -> LaunchDescription:
@@ -24,6 +25,11 @@ def generate_launch_description() -> LaunchDescription:
         'camera_topic',
         default_value='/camera/image_raw',
         description='ROS 2 camera image topic bridged from Gazebo or real drone.',
+    )
+    focal_length_arg = DeclareLaunchArgument(
+        'focal_length_px',
+        default_value='1100.0',
+        description='Nadir camera focal length in pixels (use 540.0 for Gazebo x500_mono_cam_down).',
     )
     map_file_arg = DeclareLaunchArgument(
         'map_file',
@@ -50,6 +56,9 @@ def generate_launch_description() -> LaunchDescription:
             default_params,
             {
                 'camera_topic': LaunchConfiguration('camera_topic'),
+                'focal_length_px': ParameterValue(
+                    LaunchConfiguration('focal_length_px'), value_type=float
+                ),
                 'map_file': LaunchConfiguration('map_file'),
                 'snapshot_file': LaunchConfiguration('snapshot_file'),
             },
@@ -75,6 +84,7 @@ def generate_launch_description() -> LaunchDescription:
         [
             dry_run_arg,
             camera_topic_arg,
+            focal_length_arg,
             map_file_arg,
             route_file_arg,
             snapshot_file_arg,

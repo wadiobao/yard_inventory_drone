@@ -89,12 +89,12 @@ fi
 
 log_info "Step 2/6: Installing Python dependencies (pydantic, mavsdk, PyYAML)..."
 if command -v leet-add >/dev/null 2>&1; then
-    for pkg in pydantic mavsdk PyYAML; do
+    for pkg in pydantic "mavsdk<4" PyYAML; do
         leet-add pip "${pkg}"
     done
 else
     log_warn "'leet-add' not found; falling back to pip --user."
-    python3 -m pip install --user --break-system-packages --quiet pydantic mavsdk PyYAML
+    python3 -m pip install --user --break-system-packages --quiet pydantic "mavsdk<4" PyYAML
 fi
 
 log_info "Step 3/6: Running core unit & SDF texture tests..."
