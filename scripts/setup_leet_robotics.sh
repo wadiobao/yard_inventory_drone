@@ -98,7 +98,10 @@ else
 fi
 
 log_info "Step 3/6: Running core unit & SDF texture tests..."
-python3 -m unittest discover -s "${PKG_DIR}/tests" -t "${PKG_DIR}" -p "test_*.py" -v
+(
+    cd "${PKG_DIR}"
+    python3 -m unittest discover -s "${PKG_DIR}/tests" -t "${PKG_DIR}" -p "test_*.py" -v
+)
 
 log_info "Step 4/6: Building ROS 2 package with colcon..."
 safe_source "/opt/ros/jazzy/setup.bash"
