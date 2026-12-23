@@ -6,6 +6,7 @@ import asyncio
 from dataclasses import dataclass
 import math
 import threading
+import time
 from typing import List, Optional, Tuple
 
 import rclpy
@@ -265,6 +266,7 @@ class YardMissionNode(Node):
         latest_ned = [0.0, 0.0, 0.0]
         latest_yaw_deg = [0.0]
         battery_pct = [100.0]
+        last_pose_pub = [0.0]
 
         async def telemetry_position_task() -> None:
             async for pos_vel in drone.telemetry.position_velocity_ned():
@@ -272,7 +274,10 @@ class YardMissionNode(Node):
                     break
                 p = pos_vel.position
                 latest_ned[0], latest_ned[1], latest_ned[2] = p.north_m, p.east_m, p.down_m
-                self._publish_pose_enu(p.east_m, p.north_m, -p.down_m, latest_yaw_deg[0])
+                now_mono = time.monotonic()
+                if now_mono - last_pose_pub[0] >= 0.05:
+                    last_pose_pub[0] = now_mono
+                    self._publish_pose_enu(p.east_m, p.north_m, -p.down_m, latest_yaw_deg[0])
 
         async def telemetry_heading_task() -> None:
             async for euler in drone.telemetry.attitude_euler():
@@ -293,20 +298,50 @@ class YardMissionNode(Node):
         ]
 
         try:
-            self._publish_status('Waiting for local position estimate...')
-            async for health in drone.telemetry.health():
-                if health.is_local_position_ok and health.is_home_position_ok:
-                    break
+            self._publish_status('Checking aircraft state & preflight readiness...')
+            already_in_air = False
+            async for in_air in drone.telemetry.in_air():
+                already_in_air = bool(in_air)
+                break
 
-            self._publish_status(f'Arming and taking off to {takeoff_alt:.1f}m...')
-            await drone.action.set_takeoff_altitude(takeoff_alt)
-            await drone.action.arm()
-            await drone.action.takeoff()
-            # Wait until the aircraft climbs near target altitude (bounded at 20s) before Offboard handoff
-            for _ in range(100):
-                if self._stop_event.is_set() or abs(-latest_ned[2] - takeoff_alt) <= 1.5:
-                    break
-                await asyncio.sleep(0.2)
+            if already_in_air:
+                self._publish_status('Aircraft is already airborne; taking over directly in Offboard mode.')
+            else:
+                self._publish_status('Waiting for local position, home position, and armable status...')
+                async for health in drone.telemetry.health():
+                    if self._stop_event.is_set():
+                        return
+                    if health.is_local_position_ok and health.is_home_position_ok and health.is_armable:
+                        break
+
+                self._publish_status(f'Arming and taking off to {takeoff_alt:.1f}m...')
+                await drone.action.set_takeoff_altitude(takeoff_alt)
+
+                armed_ok = False
+                for attempt in range(1, 6):
+                    try:
+                        await drone.action.arm()
+                        armed_ok = True
+                        break
+                    except ActionError as err:
+                        self._publish_status(
+                            f'Arm attempt {attempt}/5 denied ({err._result.result}); retrying...'
+                        )
+                        await asyncio.sleep(1.5)
+
+                if not armed_ok:
+                    msg = 'Unable to arm PX4 after 5 attempts; check PX4 preflight logs in Terminal 1.'
+                    self._publish_status(msg)
+                    recorder.record_incident('ARM_DENIED', msg, battery_pct[0])
+                    recorder.finalize('ABORTED')
+                    return
+
+                await drone.action.takeoff()
+                # Wait until the aircraft climbs near target altitude (bounded at 20s) before Offboard handoff
+                for _ in range(100):
+                    if self._stop_event.is_set() or abs(-latest_ned[2] - takeoff_alt) <= 1.5:
+                        break
+                    await asyncio.sleep(0.2)
 
             await drone.offboard.set_position_ned(
                 PositionNedYaw(latest_ned[0], latest_ned[1], -takeoff_alt, latest_yaw_deg[0])
