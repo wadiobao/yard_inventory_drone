@@ -179,6 +179,7 @@ class YardMissionNode(Node):
     ) -> None:
         scale = max(0.01, float(self.get_parameter('dry_run_time_scale').value))
         self._publish_status('Running in DRY_RUN mode (no PX4 connection required).')
+        self._publish_status('SCAN_STARTED')
         battery_pct = 100.0
         prev_e, prev_n = 0.0, 0.0
 
@@ -205,6 +206,7 @@ class YardMissionNode(Node):
             if item.action == 'hover_capture' and item.hover_sec > 0.0:
                 await asyncio.sleep(item.hover_sec * scale)
 
+        self._publish_status('SCAN_COMPLETED')
         recorder.finalize('COMPLETED')
         self._publish_status('DRY_RUN completed.')
 
@@ -357,13 +359,16 @@ class YardMissionNode(Node):
                 return
 
             active_speed: Optional[float] = None
+            self._publish_status('SCAN_STARTED')
             for idx, item in enumerate(items, start=1):
                 if self._stop_event.is_set():
+                    self._publish_status('SCAN_COMPLETED')
                     recorder.finalize('ABORTED')
                     break
                 if battery_pct[0] < min_bat:
                     msg = f'Low battery ({battery_pct[0]:.1f}% < {min_bat:.1f}%). Triggering RTL!'
                     self._publish_status(msg)
+                    self._publish_status('SCAN_COMPLETED')
                     recorder.record_incident('LOW_BATTERY_RTL', msg, battery_pct[0])
                     recorder.finalize('LOW_BATTERY_RTL')
                     await drone.offboard.stop()
@@ -411,6 +416,7 @@ class YardMissionNode(Node):
                 if item.action == 'hover_capture' and item.hover_sec > 0.0:
                     await asyncio.sleep(item.hover_sec)
 
+            self._publish_status('SCAN_COMPLETED')
             self._publish_status('Pre-drawn route complete. Returning to launch (RTL)...')
             recorder.finalize('COMPLETED')
             await drone.offboard.stop()

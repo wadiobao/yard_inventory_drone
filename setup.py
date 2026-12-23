@@ -35,6 +35,7 @@ setup(
             'mission_node = yard_inventory_drone.mission_node:main',
             'perception_node = yard_inventory_drone.perception_node:main',
             'yard_v0_sim = yard_inventory_drone.core.local_simulator:main',
+            'yard_select_evidence = yard_inventory_drone.core.evidence_manager:main',
         ],
     },
 )

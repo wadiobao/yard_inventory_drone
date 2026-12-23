@@ -12,6 +12,7 @@ import argparse
 from dataclasses import dataclass
 from datetime import datetime, timezone
 import logging
+import math
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
@@ -23,6 +24,11 @@ from .detectors import (
     build_default_detector,
     render_apriltag_patch,
     render_qr_patch,
+)
+from .evidence_manager import (
+    ContinuousFrameRecorder,
+    EvidenceSelectionSummary,
+    select_unique_code_evidence,
 )
 from .flight_logger import FlightLogRecorder
 from .geometry import (
@@ -78,6 +84,7 @@ class SimulationOutputs:
     csv_path: Optional[Path]
     report_json_path: Optional[Path]
     frames_rendered: int
+    evidence_summary: Optional[EvidenceSelectionSummary] = None
 
 
 def build_vehicles_from_sdf(sdf_path: Path) -> List[SimulatedVehicle]:
@@ -220,6 +227,26 @@ def _find_visible_slots(
     return visible
 
 
+def _sample_leg_poses(
+    start_pose: PoseEnu, end_pose: PoseEnu, step_m: float = 2.0
+) -> List[PoseEnu]:
+    """Interpolate continuous capture poses along a flight segment between waypoints."""
+    dist = math.hypot(end_pose.east_m - start_pose.east_m, end_pose.north_m - start_pose.north_m)
+    steps = max(1, int(math.ceil(dist / max(step_m, 0.5))))
+    poses: List[PoseEnu] = []
+    for i in range(1, steps + 1):
+        ratio = i / steps
+        poses.append(
+            PoseEnu(
+                east_m=start_pose.east_m + (end_pose.east_m - start_pose.east_m) * ratio,
+                north_m=start_pose.north_m + (end_pose.north_m - start_pose.north_m) * ratio,
+                alt_m=start_pose.alt_m + (end_pose.alt_m - start_pose.alt_m) * ratio,
+                yaw_deg=end_pose.yaw_deg,
+            )
+        )
+    return poses
+
+
 def run_local_simulation(
     yard_map: YardMap,
     route: FlightRoute,
@@ -227,8 +254,9 @@ def run_local_simulation(
     output_dir: Path,
     vehicles: Optional[Sequence[SimulatedVehicle]] = None,
     save_debug_frames: bool = False,
+    save_continuous_evidence: bool = True,
 ) -> SimulationOutputs:
-    """Execute a complete pre-mapped v0 sortie locally and persist CSV, JSON report, and flight log."""
+    """Execute a complete pre-mapped v0 sortie locally and persist CSV, JSON report, evidence, and flight log."""
     output_dir.mkdir(parents=True, exist_ok=True)
     flight_log_path = output_dir / 'flight_log.json'
     recorder = FlightLogRecorder(route.route_id, yard_map.yard_id, execution_mode='local_simulator')
@@ -249,6 +277,7 @@ def run_local_simulation(
             csv_path=None,
             report_json_path=None,
             frames_rendered=0,
+            evidence_summary=None,
         )
 
     sim_vehicles = list(vehicles) if vehicles is not None else build_default_demo_vehicles(yard_map)
@@ -265,10 +294,16 @@ def run_local_simulation(
     assigner = SlotAssigner(yard_map)
     scanned_slots = set()
 
+    evidence_dir = output_dir / 'evidence'
+    frame_recorder = ContinuousFrameRecorder(evidence_dir=evidence_dir, capture_interval_sec=0.0)
+    if save_continuous_evidence:
+        frame_recorder.start()
+
     battery_pct = 100.0
     prev_pt = Point2D(
         east_m=yard_map.home_position.east_m, north_m=yard_map.home_position.north_m
     )
+    prev_scan_pose: Optional[PoseEnu] = None
     frames_rendered = 0
 
     for wp in route.waypoints:
@@ -283,11 +318,20 @@ def run_local_simulation(
         recorder.record_waypoint(wp.wp_id, pose, battery_pct, wp.action)
         recorder.record_telemetry(pose, battery_pct)
 
+        # Capture continuous frames along the leg from previous scan waypoint to current waypoint
+        if save_continuous_evidence and prev_scan_pose is not None:
+            for interp_pose in _sample_leg_poses(prev_scan_pose, pose, step_m=2.0)[:-1]:
+                leg_frame = _render_synthetic_frame(interp_pose, sim_vehicles, camera, image_size)
+                frame_recorder.capture(leg_frame, pose_enu=interp_pose, waypoint_id=wp.wp_id, force=True)
+        prev_scan_pose = pose
+
         if wp.action != 'hover_capture':
             continue
 
         frame = _render_synthetic_frame(pose, sim_vehicles, camera, image_size)
         frames_rendered += 1
+        if save_continuous_evidence:
+            frame_recorder.capture(frame, pose_enu=pose, waypoint_id=wp.wp_id, force=True)
         scanned_slots.update(_find_visible_slots(yard_map, pose, camera, image_size))
 
         annotations: List[Tuple[float, float, str]] = []
@@ -327,6 +371,16 @@ def run_local_simulation(
     recorder.finalize('COMPLETED')
     recorder.save(flight_log_path)
 
+    evidence_summary: Optional[EvidenceSelectionSummary] = None
+    if save_continuous_evidence and frame_recorder.frame_count > 0:
+        frame_recorder.stop()
+        evidence_summary = select_unique_code_evidence(
+            frames_dir=frame_recorder.raw_dir,
+            output_dir=evidence_dir,
+            detector=detector,
+            manifest_path=frame_recorder.manifest_path,
+        )
+
     records = assigner.get_records()
     report = reconcile_inventory(
         snapshot=snapshot,
@@ -346,6 +400,7 @@ def run_local_simulation(
         csv_path=csv_path,
         report_json_path=report_json_path,
         frames_rendered=frames_rendered,
+        evidence_summary=evidence_summary,
     )
 
 
@@ -409,6 +464,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         rep.total_slots,
     )
     logger.info('Reconciliation summary: %s', rep.summary_counts)
+    if outputs.evidence_summary is not None:
+        ev = outputs.evidence_summary
+        logger.info(
+            'Evidence selection: scanned %d raw frames -> %d unique codes (%d distinct source frames) in %s',
+            ev.total_frames_scanned,
+            ev.total_unique_codes,
+            ev.distinct_source_frames_used,
+            ev.selected_dir,
+        )
     logger.info('Outputs saved to %s', Path(args.output_dir).resolve())
     return 0
 

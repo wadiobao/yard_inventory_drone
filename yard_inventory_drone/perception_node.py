@@ -13,8 +13,13 @@ from cv_bridge import CvBridge
 from geometry_msgs.msg import PoseStamped
 from rclpy.node import Node
 from sensor_msgs.msg import Image
+from std_msgs.msg import String
 
 from yard_inventory_drone.core.detectors import build_default_detector
+from yard_inventory_drone.core.evidence_manager import (
+    ContinuousFrameRecorder,
+    select_unique_code_evidence,
+)
 from yard_inventory_drone.core.geometry import (
     project_enu_to_nadir_pixel,
     project_nadir_pixel_to_enu,
@@ -57,11 +62,26 @@ class YardPerceptionNode(Node):
         self.declare_parameter('vehicle_height_m', 1.3)
         self.declare_parameter('output_csv', 'yard_inventory_results.csv')
         self.declare_parameter('reconciliation_output_json', 'reconciliation_report.json')
+        self.declare_parameter('mission_status_topic', '/yard_inventory/mission_status')
+        self.declare_parameter('evidence_dir', 'evidence')
+        self.declare_parameter('capture_interval_sec', 0.5)
+        self.declare_parameter('capture_only_during_scan', True)
+        self.declare_parameter('auto_select_evidence_on_scan_end', True)
 
         self.bridge = CvBridge()
         self.latest_pose: Optional[PoseStamped] = None
         self._unmapped_records: Dict[str, SlotAssignmentRecord] = {}
         self._scanned_slots: Set[str] = set()
+        self._evidence_selected = False
+
+        evidence_dir = str(self.get_parameter('evidence_dir').value).strip() or 'evidence'
+        capture_interval = float(self.get_parameter('capture_interval_sec').value)
+        self.frame_recorder = ContinuousFrameRecorder(
+            evidence_dir=evidence_dir,
+            capture_interval_sec=capture_interval,
+        )
+        if not bool(self.get_parameter('capture_only_during_scan').value):
+            self.frame_recorder.start()
 
         map_file = str(self.get_parameter('map_file').value).strip()
         snapshot_file = str(self.get_parameter('snapshot_file').value).strip()
@@ -82,9 +102,11 @@ class YardPerceptionNode(Node):
         cam_topic = str(self.get_parameter('camera_topic').value)
         pose_topic = str(self.get_parameter('pose_topic').value)
         dbg_topic = str(self.get_parameter('debug_image_topic').value)
+        status_topic = str(self.get_parameter('mission_status_topic').value)
 
         self.create_subscription(PoseStamped, pose_topic, self._on_pose, 10)
         self.create_subscription(Image, cam_topic, self._on_image, 10)
+        self.create_subscription(String, status_topic, self._on_mission_status, 10)
         self.debug_pub = self.create_publisher(Image, dbg_topic, 10)
 
         self.create_timer(5.0, self._export_outputs)
@@ -95,6 +117,40 @@ class YardPerceptionNode(Node):
 
     def _on_pose(self, msg: PoseStamped) -> None:
         self.latest_pose = msg
+
+    def _on_mission_status(self, msg: String) -> None:
+        text = msg.data.strip()
+        if text == 'SCAN_STARTED':
+            self._evidence_selected = False
+            self.frame_recorder.start()
+            self.get_logger().info(
+                f'Continuous evidence capture STARTED -> {self.frame_recorder.raw_dir}'
+            )
+        elif text == 'SCAN_COMPLETED':
+            if self.frame_recorder.is_active:
+                self.frame_recorder.stop()
+                self.get_logger().info(
+                    f'Continuous evidence capture STOPPED ({self.frame_recorder.frame_count} frames).'
+                )
+            if bool(self.get_parameter('auto_select_evidence_on_scan_end').value):
+                self._run_evidence_selection()
+
+    def _run_evidence_selection(self) -> None:
+        if self._evidence_selected or self.frame_recorder.frame_count == 0:
+            return
+        self.frame_recorder.flush_manifest()
+        summary = select_unique_code_evidence(
+            frames_dir=self.frame_recorder.raw_dir,
+            output_dir=self.frame_recorder.evidence_dir,
+            detector=self.detector,
+            manifest_path=self.frame_recorder.manifest_path,
+        )
+        self._evidence_selected = True
+        self.get_logger().info(
+            f'Evidence selection complete: {summary.total_unique_codes} unique codes '
+            f'from {summary.total_frames_scanned} raw frames '
+            f'({summary.distinct_source_frames_used} distinct source frames) -> {summary.selected_dir}'
+        )
 
     def _current_pose_enu(self) -> Optional[PoseEnu]:
         if self.latest_pose is None:
@@ -162,9 +218,13 @@ class YardPerceptionNode(Node):
 
     def _on_image(self, msg: Image) -> None:
         frame = self.bridge.imgmsg_to_cv2(msg, desired_encoding='bgr8')
+        pose = self._current_pose_enu()
+        # Save clean original frame before drawing debug overlays
+        if self.frame_recorder.is_active:
+            self.frame_recorder.capture(frame, pose_enu=pose)
+
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
         img_h, img_w = gray.shape[:2]
-        pose = self._current_pose_enu()
         camera = self._current_camera_model()
 
         if pose is not None:
@@ -239,6 +299,10 @@ class YardPerceptionNode(Node):
             atomic_write_json(report_path, report.model_dump())
 
     def destroy_node(self) -> None:
+        if self.frame_recorder.is_active:
+            self.frame_recorder.stop()
+        if bool(self.get_parameter('auto_select_evidence_on_scan_end').value):
+            self._run_evidence_selection()
         self._export_outputs()
         super().destroy_node()
 
