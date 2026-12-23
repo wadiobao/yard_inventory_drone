@@ -5,7 +5,11 @@ import math
 from pathlib import Path
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 
+import cv2
+
+from yard_inventory_drone.core.detectors import AprilTagDetector
 from yard_inventory_drone.core.io_loader import (
     load_expected_snapshot,
     load_flight_route,
@@ -156,6 +160,24 @@ class TestSdfParser(unittest.TestCase):
                 gt_e, gt_n = gt_by_tag[row['raw_code']]
                 err = math.hypot(float(row['east_m']) - gt_e, float(row['north_m']) - gt_n)
                 self.assertLessEqual(err, 0.05, msg=f"Projection error too high for {row['raw_code']}: {err:.4f}m")
+
+    def test_all_sdf_referenced_apriltag_textures_exist_and_decode(self) -> None:
+        root = ET.parse(SDF_PATH).getroot()
+        albedo_paths = [elem.text.strip() for elem in root.findall('.//albedo_map') if elem.text]
+        self.assertEqual(len(albedo_paths), 24)
+        detector = AprilTagDetector()
+
+        for idx, rel_path in enumerate(albedo_paths):
+            tex_file = SDF_PATH.parent / rel_path
+            self.assertTrue(tex_file.is_file(), msg=f'Missing Gazebo texture: {tex_file}')
+            gray = cv2.imread(str(tex_file), cv2.IMREAD_GRAYSCALE)
+            self.assertIsNotNone(gray)
+            detections = detector.detect(gray)
+            self.assertEqual(
+                {d.raw_code for d in detections},
+                {f'TAG:{idx}'},
+                msg=f'Texture {tex_file} failed to decode as TAG:{idx}',
+            )
 
 
 if __name__ == '__main__':

@@ -238,6 +238,7 @@ class YardMissionNode(Node):
     ) -> None:
         try:
             from mavsdk import System
+            from mavsdk.action import ActionError
             from mavsdk.offboard import OffboardError, PositionNedYaw
         except ImportError:
             self.get_logger().error(
@@ -301,9 +302,15 @@ class YardMissionNode(Node):
             await drone.action.set_takeoff_altitude(takeoff_alt)
             await drone.action.arm()
             await drone.action.takeoff()
-            await asyncio.sleep(6.0)
+            # Wait until the aircraft climbs near target altitude (bounded at 20s) before Offboard handoff
+            for _ in range(100):
+                if self._stop_event.is_set() or abs(-latest_ned[2] - takeoff_alt) <= 1.5:
+                    break
+                await asyncio.sleep(0.2)
 
-            await drone.offboard.set_position_ned(PositionNedYaw(0.0, 0.0, -takeoff_alt, 0.0))
+            await drone.offboard.set_position_ned(
+                PositionNedYaw(latest_ned[0], latest_ned[1], -takeoff_alt, latest_yaw_deg[0])
+            )
             try:
                 await drone.offboard.start()
             except OffboardError as err:
@@ -329,8 +336,15 @@ class YardMissionNode(Node):
                     return
 
                 if active_speed is None or abs(item.speed_mps - active_speed) > 0.05:
-                    await drone.action.set_maximum_speed(item.speed_mps)
-                    active_speed = item.speed_mps
+                    try:
+                        await drone.action.set_maximum_speed(item.speed_mps)
+                        active_speed = item.speed_mps
+                    except ActionError as err:
+                        self.get_logger().warning(
+                            f'PX4 rejected set_maximum_speed({item.speed_mps:.1f}): '
+                            f'{err._result.result}; continuing with PX4 default cruise speed.'
+                        )
+                        active_speed = item.speed_mps
 
                 self._publish_status(
                     f'Flying to {item.wp_id} ({idx}/{len(items)}): '

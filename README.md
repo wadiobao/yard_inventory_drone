@@ -1,43 +1,73 @@
-# yard_inventory_drone (ROS 2 Jazzy + PX4 + Gazebo + AprilTag)
+# yard_inventory_drone (v0 — ROS 2 Jazzy + PX4 + Gazebo Harmonic + AprilTag/QR)
 
-Package ROS 2 mẫu cho bài toán **drone tự hành kiểm kê bãi đỗ ô tô**, thiết kế để chạy trực tiếp trong **Leet Robotics Workspaces** (đã cài sẵn ROS 2 Jazzy, PX4 1.17, Gazebo Harmonic, MAVSDK, OpenCV, `cv_bridge`).
+Package ROS 2 kiểm kê bãi đỗ xe bằng drone theo kịch bản **v0: bay trên bản đồ nạp sẵn (`.sdf` / `.yaml`) và đường bay vẽ sẵn**, hỗ trợ kiểm tra an toàn vùng cấm/vật cản, nhận diện kép **AprilTag + QR code**, gán ô đỗ, đối soát **6 trạng thái** theo VIN và ghi nhật ký bay JSON.
 
 ## Cấu trúc thư mục
-- `package.xml`, `setup.py`, `setup.cfg`: Khai báo ROS 2 `ament_python` package.
-- `config/yard_params.yaml`: Tham số bãi xe, độ cao bay, cổng MAVSDK và thông số quy chiếu camera Nadir.
-- `yard_inventory_drone/mission_node.py`: Tự sinh tuyến bay lưới (lawnmower), kết nối PX4 qua MAVSDK, giám sát pin (tự RTL khi pin thấp) và phát tọa độ `/yard_inventory/drone_pose`.
-- `yard_inventory_drone/perception_node.py`: Đọc ảnh `/camera/image_raw`, giải mã **AprilTag** (`DICT_APRILTAG_36h11` tích hợp trong OpenCV), quy chiếu pixel sang tọa độ thực tế `(East, North)` theo quy tắc **ưu tiên khung hình gần tâm ảnh nhất**, phát ảnh debug lên `/yard_inventory/debug_image` (xem trên Foxglove) và xuất `yard_inventory_results.csv`.
-- `launch/yard_scan.launch.py`: Chạy song song cả 2 node.
+- `yard_inventory_drone/core/`: Tầng lõi thuần Python (không phụ thuộc ROS 2 — chạy và test được trực tiếp trên Windows):
+  - `models.py`, `geometry.py`, `io_loader.py`, `sdf_parser.py`, `route_validator.py`, `detectors.py`, `slot_assigner.py`, `reconciler.py`, `flight_logger.py`, `local_simulator.py`.
+- `yard_inventory_drone/mission_node.py` & `perception_node.py`: Hai node ROS 2 mỏng dùng chung tầng `core/`.
+- `yard_inventory_drone/worlds/`: Bản đồ Gazebo Harmonic `yard_inventory_world.sdf`, bộ 24 texture `textures/tag36h11_00..23.png` và `yard_ground_truth.csv`.
+- `config/v0_sdf/`: Tuyến vẽ sẵn (`flight_route_sdf.yaml`) và snapshot đối soát (`expected_snapshot_sdf.yaml`) khớp với `yard_inventory_world.sdf`.
+- `config/v0_demo/`: Bộ bản đồ/tuyến YAML 12 ô mẫu bao phủ đủ 6 trạng thái đối soát.
+- `tests/`: Bộ 26 unit & integration tests (`python -m unittest discover -s tests -v`).
 
-## 1. Đẩy lên GitHub từ máy cá nhân
-```bash
-unzip yard_inventory_drone_ros2.zip
-cd yard_inventory_drone
-git init && git add . && git commit -m "Initial ROS 2 yard inventory package"
-git branch -M main
-git remote add origin https://github.com/<user>/<ten_repo>.git
-git push -u origin main
+---
+
+## 1. Chạy thử ngay trên Windows (không cần ROS 2 / Gazebo)
+```powershell
+# Chạy toàn bộ 26 kiểm thử tự động
+python -m unittest discover -s tests -p "test_*.py" -v
+
+# Chạy mô phỏng toàn trình v0 trực tiếp trên bản đồ Gazebo .sdf
+python -m yard_inventory_drone.core.local_simulator `
+  --map yard_inventory_drone/worlds/yard_inventory_world.sdf `
+  --route config/v0_sdf/flight_route_sdf.yaml `
+  --snapshot config/v0_sdf/expected_snapshot_sdf.yaml `
+  --output-dir build_v0_sdf_out `
+  --save-debug-frames
 ```
 
-## 2. Clone và build trong Leet Robotics Workspaces
-Mở terminal trong VS Code trên Leet Robotics:
+---
+
+## 2. Cài đặt & chạy trên Leet Robotics Workspaces (ROS 2 Jazzy + PX4 + Gazebo Harmonic)
+
+### Bước 2.1: Clone nhánh `v0`, cài phụ thuộc và build
 ```bash
-git clone https://github.com/<user>/<ten_repo>.git ~/ros2_ws/src/yard_inventory_drone
+mkdir -p ~/ros2_ws/src
+cd ~/ros2_ws/src
+git clone -b v0 https://github.com/wadiobao/yard_inventory_drone.git
 cd ~/ros2_ws
-rosdep install --from-paths src -y -i
+
+# Cài phụ thuộc Python nếu môi trường chưa có sẵn
+leet-add pip pydantic mavsdk
+
+rosdep install --from-paths src -y -i || true
 colcon build --packages-select yard_inventory_drone
 source install/setup.bash
 ```
 
-## 3. Chạy thử
-- **Test nhanh không cần bật PX4 (Dry Run):**
-  ```bash
-  ros2 launch yard_inventory_drone yard_scan.launch.py dry_run:=true
-  ```
-- **Chạy thật với PX4 SITL + Gazebo Harmonic trong Leet Robotics:**
-  1. Khởi chạy PX4 SITL + Gazebo theo hướng dẫn *Flight Drones* có sẵn trong Leet Robotics (cổng mặc định `udpin://0.0.0.0:14540`).
-  2. Chạy package kiểm kê:
-     ```bash
-     ros2 launch yard_inventory_drone yard_scan.launch.py
-     ```
-  3. Mở panel **Foxglove** xem topic `/yard_inventory/debug_image` và kiểm tra file kết quả `yard_inventory_results.csv`.
+### Bước 2.2: Chạy thử không cần PX4 (Dry Run theo tuyến vẽ sẵn trên bản đồ `.sdf`)
+```bash
+ros2 launch yard_inventory_drone yard_scan.launch.py dry_run:=true
+```
+
+### Bước 2.3: Chạy toàn trình với Gazebo Harmonic + PX4 SITL
+1. **Khởi chạy Gazebo Harmonic nạp bản đồ `yard_inventory_world.sdf` cùng PX4 SITL** (đảm bảo đường dẫn `GZ_SIM_RESOURCE_PATH` trỏ tới thư mục `worlds` để Gazebo đọc `textures/tag36h11_*.png`):
+   ```bash
+   WORLD_DIR=$(ros2 pkg prefix yard_inventory_drone)/share/yard_inventory_drone/worlds
+   export GZ_SIM_RESOURCE_PATH="$WORLD_DIR:${GZ_SIM_RESOURCE_PATH}"
+   # Chạy PX4 SITL với model có camera nhìn xuống (ví dụ x500_mono_cam_down) trong world yard_inventory_world.sdf
+   ```
+2. **Cầu nối topic camera Gazebo sang ROS 2** (nếu topic camera Gazebo chưa được bridge sang `/camera/image_raw`):
+   ```bash
+   ros2 run ros_gz_bridge parameter_bridge \
+     /world/yard_inventory_world/model/x500_mono_cam_down_0/link/camera_link/sensor/imager/image@sensor_msgs/msg/Image[gz.msgs.Image \
+     --ros-args -r /world/yard_inventory_world/model/x500_mono_cam_down_0/link/camera_link/sensor/imager/image:=/camera/image_raw
+   ```
+3. **Chạy package kiểm kê (mặc định dùng `yard_inventory_world.sdf` + `flight_route_sdf.yaml`):**
+   ```bash
+   ros2 launch yard_inventory_drone yard_scan.launch.py
+   ```
+4. **Quan sát & kiểm tra kết quả:**
+   - Mở **Foxglove** xem topic `/yard_inventory/debug_image` (hiện khung ô đỗ + mã AprilTag/QR + `slot_id`).
+   - Kiểm tra 3 tệp đầu ra: `yard_inventory_results.csv`, `reconciliation_report.json`, `flight_log.json`.
