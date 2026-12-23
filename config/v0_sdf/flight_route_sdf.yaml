@@ -1,0 +1,107 @@
+# Pre-drawn Flight Route tailored to yard_inventory_drone/worlds/yard_inventory_world.sdf
+# Altitude 15.0m clears light_pole_west/east (10m) and warehouse_north (9m) with >=3m margin
+# while keeping all 24 AprilTags and the tarped edge-case car inside the nadir camera FOV.
+route_id: "ROUTE_SDF_WORLD_V0"
+yard_id: "yard_inventory_world"
+default_speed_mps: 3.0
+default_altitude_m: 15.0
+
+waypoints:
+  - wp_id: "WP-A1"
+    east_m: 7.17
+    north_m: 6.25
+    alt_m: 15.0
+    yaw_deg: 0.0
+    gimbal_pitch_deg: -90.0
+    speed_mps: 3.0
+    action: "hover_capture"
+    hover_sec: 1.0
+    target_slots: ["car_00", "car_01", "car_03", "car_04"]
+
+  - wp_id: "WP-A2"
+    east_m: 14.82
+    north_m: 6.25
+    alt_m: 15.0
+    yaw_deg: 0.0
+    gimbal_pitch_deg: -90.0
+    speed_mps: 3.0
+    action: "hover_capture"
+    hover_sec: 1.0
+    target_slots: ["car_02", "car_05"]
+
+  - wp_id: "WP-B1"
+    east_m: 25.17
+    north_m: 6.25
+    alt_m: 15.0
+    yaw_deg: 0.0
+    gimbal_pitch_deg: -90.0
+    speed_mps: 3.0
+    action: "hover_capture"
+    hover_sec: 1.0
+    target_slots: ["car_06", "car_07", "car_09", "car_10"]
+
+  - wp_id: "WP-B2"
+    east_m: 32.82
+    north_m: 6.25
+    alt_m: 15.0
+    yaw_deg: 0.0
+    gimbal_pitch_deg: -90.0
+    speed_mps: 3.0
+    action: "hover_capture"
+    hover_sec: 1.0
+    target_slots: ["car_08", "car_11"]
+
+  - wp_id: "WP-D2"
+    east_m: 32.82
+    north_m: 18.25
+    alt_m: 15.0
+    yaw_deg: 0.0
+    gimbal_pitch_deg: -90.0
+    speed_mps: 3.0
+    action: "hover_capture"
+    hover_sec: 1.0
+    target_slots: ["car_20", "car_23"]
+
+  - wp_id: "WP-D1"
+    east_m: 25.17
+    north_m: 18.25
+    alt_m: 15.0
+    yaw_deg: 0.0
+    gimbal_pitch_deg: -90.0
+    speed_mps: 3.0
+    action: "hover_capture"
+    hover_sec: 1.0
+    target_slots: ["car_18", "car_19", "car_21", "car_22"]
+
+  - wp_id: "WP-C2"
+    east_m: 14.82
+    north_m: 18.25
+    alt_m: 15.0
+    yaw_deg: 0.0
+    gimbal_pitch_deg: -90.0
+    speed_mps: 3.0
+    action: "hover_capture"
+    hover_sec: 1.0
+    target_slots: ["car_14", "car_17"]
+
+  - wp_id: "WP-C1"
+    east_m: 7.17
+    north_m: 18.25
+    alt_m: 15.0
+    yaw_deg: 0.0
+    gimbal_pitch_deg: -90.0
+    speed_mps: 3.0
+    action: "hover_capture"
+    hover_sec: 1.0
+    target_slots: ["car_12", "car_13", "car_15", "car_16"]
+
+  - wp_id: "WP-EDGE"
+    east_m: 16.50
+    north_m: 25.50
+    alt_m: 15.0
+    yaw_deg: 0.0
+    gimbal_pitch_deg: -90.0
+    speed_mps: 3.0
+    action: "hover_capture"
+    hover_sec: 1.0
+    target_slots: ["car_tarped_edgecase"]

@@ -50,6 +50,7 @@ from .models import (
 )
 from .reconciler import reconcile_inventory
 from .route_validator import SafetyLimits, validate_route
+from .sdf_parser import extract_sdf_tag_placements
 from .slot_assigner import SlotAssigner
 
 logger = logging.getLogger(__name__)
@@ -77,6 +78,23 @@ class SimulationOutputs:
     csv_path: Optional[Path]
     report_json_path: Optional[Path]
     frames_rendered: int
+
+
+def build_vehicles_from_sdf(sdf_path: Path) -> List[SimulatedVehicle]:
+    """Build synthetic camera vehicle markers matching the exact tag poses inside a Gazebo SDF world."""
+    vehicles: List[SimulatedVehicle] = []
+    for _, tag_e, tag_n, tag_id in extract_sdf_tag_placements(sdf_path):
+        if tag_id is None:
+            continue
+        vehicles.append(
+            SimulatedVehicle(
+                east_m=tag_e,
+                north_m=tag_n,
+                source_type='apriltag',
+                apriltag_id=tag_id,
+            )
+        )
+    return vehicles
 
 
 def build_default_demo_vehicles(yard_map: YardMap) -> List[SimulatedVehicle]:
@@ -363,11 +381,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     route = load_flight_route(args.route_path)
     snapshot = load_expected_snapshot(args.snapshot_path)
 
+    map_path = Path(args.map_path)
+    vehicles = build_vehicles_from_sdf(map_path) if map_path.suffix.lower() == '.sdf' else None
+
     outputs = run_local_simulation(
         yard_map=yard_map,
         route=route,
         snapshot=snapshot,
         output_dir=Path(args.output_dir),
+        vehicles=vehicles,
         save_debug_frames=bool(args.save_debug_frames),
     )
 

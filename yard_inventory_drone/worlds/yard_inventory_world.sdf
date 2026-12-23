@@ -1,0 +1,1193 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="yard_inventory_world">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <plugin filename="gz-sim-navsat-system" name="gz::sim::systems::NavSat"/>
+
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <world_frame_orientation>ENU</world_frame_orientation>
+      <latitude_deg>20.9921</latitude_deg>
+      <longitude_deg>105.9447</longitude_deg>
+      <elevation>12.0</elevation>
+    </spherical_coordinates>
+
+    <scene>
+      <ambient>0.65 0.65 0.68 1</ambient>
+      <background>0.72 0.84 0.96 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 60 0 0 0</pose>
+      <diffuse>0.95 0.94 0.90 1</diffuse>
+      <specular>0.3 0.3 0.3 1</specular>
+      <direction>-0.35 0.25 -0.90</direction>
+    </light>
+
+    <!-- Asphalt parking yard ground plane -->
+    <model name="yard_asphalt">
+      <static>true</static>
+      <link name="ground_link">
+        <collision name="ground_col">
+          <geometry><plane><normal>0 0 1</normal><size>120 120</size></plane></geometry>
+        </collision>
+        <visual name="ground_vis">
+          <geometry><plane><normal>0 0 1</normal><size>120 120</size></plane></geometry>
+          <material>
+            <ambient>0.24 0.25 0.27 1</ambient>
+            <diffuse>0.28 0.29 0.31 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Takeoff / Landing helipad at origin (0, 0) -->
+    <model name="drone_home_pad">
+      <static>true</static>
+      <pose>0 0 0.01 0 0 0</pose>
+      <link name="pad_link">
+        <visual name="pad_vis">
+          <geometry><cylinder><radius>1.2</radius><length>0.02</length></cylinder></geometry>
+          <material>
+            <ambient>0.95 0.65 0.10 1</ambient>
+            <diffuse>0.95 0.65 0.10 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- North factory warehouse (creates GPS/line-of-sight occlusion zone) -->
+    <model name="warehouse_north">
+      <static>true</static>
+      <pose>18.0 34.0 4.5 0 0 0</pose>
+      <link name="building_link">
+        <collision name="b_col">
+          <geometry><box><size>42.0 10.0 9.0</size></box></geometry>
+        </collision>
+        <visual name="b_vis">
+          <geometry><box><size>42.0 10.0 9.0</size></box></geometry>
+          <material>
+            <ambient>0.42 0.48 0.54 1</ambient>
+            <diffuse>0.48 0.54 0.60 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Perimeter light poles (obstacles to test geofence & avoidance) -->
+    <model name="light_pole_west">
+      <static>true</static>
+      <pose>-3.0 15.0 5.0 0 0 0</pose>
+      <link name="pole_link">
+        <collision name="p_col"><geometry><cylinder><radius>0.18</radius><length>10.0</length></cylinder></geometry></collision>
+        <visual name="p_vis">
+          <geometry><cylinder><radius>0.18</radius><length>10.0</length></cylinder></geometry>
+          <material><ambient>0.7 0.7 0.72 1</ambient><diffuse>0.75 0.75 0.78 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="light_pole_east">
+      <static>true</static>
+      <pose>39.0 15.0 5.0 0 0 0</pose>
+      <link name="pole_link">
+        <collision name="p_col"><geometry><cylinder><radius>0.18</radius><length>10.0</length></cylinder></geometry></collision>
+        <visual name="p_vis">
+          <geometry><cylinder><radius>0.18</radius><length>10.0</length></cylinder></geometry>
+          <material><ambient>0.7 0.7 0.72 1</ambient><diffuse>0.75 0.75 0.78 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="car_00">
+      <static>true</static>
+      <pose>4.00 5.00 0 0 0 0</pose>
+      <link name="body">
+        <collision name="col_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        </collision>
+        <visual name="vis_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <material>
+            <ambient>0.92 0.93 0.95 1</ambient>
+            <diffuse>0.92 0.93 0.95 1</diffuse>
+            <specular>0.35 0.35 0.35 1</specular>
+          </material>
+        </visual>
+        <visual name="vis_cabin">
+          <pose>-0.20 0 1.12 0 0 0</pose>
+          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+          <material>
+            <ambient>0.12 0.14 0.18 1</ambient>
+            <diffuse>0.16 0.19 0.24 1</diffuse>
+            <specular>0.5 0.5 0.5 1</specular>
+          </material>
+        </visual>
+        <visual name="apriltag_card">
+          <pose>0.62 0 1.34 0 0 0</pose>
+          <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>textures/tag36h11_00.png</albedo_map>
+                <roughness>0.95</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="car_01">
+      <static>true</static>
+      <pose>9.10 5.00 0 0 0 0</pose>
+      <link name="body">
+        <collision name="col_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        </collision>
+        <visual name="vis_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <material>
+            <ambient>0.72 0.75 0.78 1</ambient>
+            <diffuse>0.72 0.75 0.78 1</diffuse>
+            <specular>0.35 0.35 0.35 1</specular>
+          </material>
+        </visual>
+        <visual name="vis_cabin">
+          <pose>-0.20 0 1.12 0 0 0</pose>
+          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+          <material>
+            <ambient>0.12 0.14 0.18 1</ambient>
+            <diffuse>0.16 0.19 0.24 1</diffuse>
+            <specular>0.5 0.5 0.5 1</specular>
+          </material>
+        </visual>
+        <visual name="apriltag_card">
+          <pose>0.62 0 1.34 0 0 0</pose>
+          <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>textures/tag36h11_01.png</albedo_map>
+                <roughness>0.95</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="car_02">
+      <static>true</static>
+      <pose>14.20 5.00 0 0 0 0</pose>
+      <link name="body">
+        <collision name="col_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        </collision>
+        <visual name="vis_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <material>
+            <ambient>0.26 0.28 0.31 1</ambient>
+            <diffuse>0.26 0.28 0.31 1</diffuse>
+            <specular>0.35 0.35 0.35 1</specular>
+          </material>
+        </visual>
+        <visual name="vis_cabin">
+          <pose>-0.20 0 1.12 0 0 0</pose>
+          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+          <material>
+            <ambient>0.12 0.14 0.18 1</ambient>
+            <diffuse>0.16 0.19 0.24 1</diffuse>
+            <specular>0.5 0.5 0.5 1</specular>
+          </material>
+        </visual>
+        <visual name="apriltag_card">
+          <pose>0.62 0 1.34 0 0 0</pose>
+          <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>textures/tag36h11_02.png</albedo_map>
+                <roughness>0.95</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="car_03">
+      <static>true</static>
+      <pose>4.00 7.50 0 0 0 0</pose>
+      <link name="body">
+        <collision name="col_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        </collision>
+        <visual name="vis_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <material>
+            <ambient>0.10 0.11 0.13 1</ambient>
+            <diffuse>0.10 0.11 0.13 1</diffuse>
+            <specular>0.35 0.35 0.35 1</specular>
+          </material>
+        </visual>
+        <visual name="vis_cabin">
+          <pose>-0.20 0 1.12 0 0 0</pose>
+          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+          <material>
+            <ambient>0.12 0.14 0.18 1</ambient>
+            <diffuse>0.16 0.19 0.24 1</diffuse>
+            <specular>0.5 0.5 0.5 1</specular>
+          </material>
+        </visual>
+        <visual name="apriltag_card">
+          <pose>0.62 0 1.34 0 0 0</pose>
+          <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>textures/tag36h11_03.png</albedo_map>
+                <roughness>0.95</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="car_04">
+      <static>true</static>
+      <pose>9.10 7.50 0 0 0 0</pose>
+      <link name="body">
+        <collision name="col_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        </collision>
+        <visual name="vis_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <material>
+            <ambient>0.12 0.22 0.42 1</ambient>
+            <diffuse>0.12 0.22 0.42 1</diffuse>
+            <specular>0.35 0.35 0.35 1</specular>
+          </material>
+        </visual>
+        <visual name="vis_cabin">
+          <pose>-0.20 0 1.12 0 0 0</pose>
+          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+          <material>
+            <ambient>0.12 0.14 0.18 1</ambient>
+            <diffuse>0.16 0.19 0.24 1</diffuse>
+            <specular>0.5 0.5 0.5 1</specular>
+          </material>
+        </visual>
+        <visual name="apriltag_card">
+          <pose>0.62 0 1.34 0 0 0</pose>
+          <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>textures/tag36h11_04.png</albedo_map>
+                <roughness>0.95</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="car_05">
+      <static>true</static>
+      <pose>14.20 7.50 0 0 0 0</pose>
+      <link name="body">
+        <collision name="col_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        </collision>
+        <visual name="vis_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <material>
+            <ambient>0.68 0.14 0.16 1</ambient>
+            <diffuse>0.68 0.14 0.16 1</diffuse>
+            <specular>0.35 0.35 0.35 1</specular>
+          </material>
+        </visual>
+        <visual name="vis_cabin">
+          <pose>-0.20 0 1.12 0 0 0</pose>
+          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+          <material>
+            <ambient>0.12 0.14 0.18 1</ambient>
+            <diffuse>0.16 0.19 0.24 1</diffuse>
+            <specular>0.5 0.5 0.5 1</specular>
+          </material>
+        </visual>
+        <visual name="apriltag_card">
+          <pose>0.62 0 1.34 0 0 0</pose>
+          <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>textures/tag36h11_05.png</albedo_map>
+                <roughness>0.95</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="car_06">
+      <static>true</static>
+      <pose>22.00 5.00 0 0 0 0</pose>
+      <link name="body">
+        <collision name="col_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        </collision>
+        <visual name="vis_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <material>
+            <ambient>0.92 0.93 0.95 1</ambient>
+            <diffuse>0.92 0.93 0.95 1</diffuse>
+            <specular>0.35 0.35 0.35 1</specular>
+          </material>
+        </visual>
+        <visual name="vis_cabin">
+          <pose>-0.20 0 1.12 0 0 0</pose>
+          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+          <material>
+            <ambient>0.12 0.14 0.18 1</ambient>
+            <diffuse>0.16 0.19 0.24 1</diffuse>
+            <specular>0.5 0.5 0.5 1</specular>
+          </material>
+        </visual>
+        <visual name="apriltag_card">
+          <pose>0.62 0 1.34 0 0 0</pose>
+          <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>textures/tag36h11_06.png</albedo_map>
+                <roughness>0.95</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="car_07">
+      <static>true</static>
+      <pose>27.10 5.00 0 0 0 0</pose>
+      <link name="body">
+        <collision name="col_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        </collision>
+        <visual name="vis_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <material>
+            <ambient>0.72 0.75 0.78 1</ambient>
+            <diffuse>0.72 0.75 0.78 1</diffuse>
+            <specular>0.35 0.35 0.35 1</specular>
+          </material>
+        </visual>
+        <visual name="vis_cabin">
+          <pose>-0.20 0 1.12 0 0 0</pose>
+          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+          <material>
+            <ambient>0.12 0.14 0.18 1</ambient>
+            <diffuse>0.16 0.19 0.24 1</diffuse>
+            <specular>0.5 0.5 0.5 1</specular>
+          </material>
+        </visual>
+        <visual name="apriltag_card">
+          <pose>0.62 0 1.34 0 0 0</pose>
+          <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>textures/tag36h11_07.png</albedo_map>
+                <roughness>0.95</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="car_08">
+      <static>true</static>
+      <pose>32.20 5.00 0 0 0 0</pose>
+      <link name="body">
+        <collision name="col_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        </collision>
+        <visual name="vis_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <material>
+            <ambient>0.26 0.28 0.31 1</ambient>
+            <diffuse>0.26 0.28 0.31 1</diffuse>
+            <specular>0.35 0.35 0.35 1</specular>
+          </material>
+        </visual>
+        <visual name="vis_cabin">
+          <pose>-0.20 0 1.12 0 0 0</pose>
+          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+          <material>
+            <ambient>0.12 0.14 0.18 1</ambient>
+            <diffuse>0.16 0.19 0.24 1</diffuse>
+            <specular>0.5 0.5 0.5 1</specular>
+          </material>
+        </visual>
+        <visual name="apriltag_card">
+          <pose>0.62 0 1.34 0 0 0</pose>
+          <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>textures/tag36h11_08.png</albedo_map>
+                <roughness>0.95</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="car_09">
+      <static>true</static>
+      <pose>22.00 7.50 0 0 0 0</pose>
+      <link name="body">
+        <collision name="col_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        </collision>
+        <visual name="vis_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <material>
+            <ambient>0.10 0.11 0.13 1</ambient>
+            <diffuse>0.10 0.11 0.13 1</diffuse>
+            <specular>0.35 0.35 0.35 1</specular>
+          </material>
+        </visual>
+        <visual name="vis_cabin">
+          <pose>-0.20 0 1.12 0 0 0</pose>
+          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+          <material>
+            <ambient>0.12 0.14 0.18 1</ambient>
+            <diffuse>0.16 0.19 0.24 1</diffuse>
+            <specular>0.5 0.5 0.5 1</specular>
+          </material>
+        </visual>
+        <visual name="apriltag_card">
+          <pose>0.62 0 1.34 0 0 0</pose>
+          <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>textures/tag36h11_09.png</albedo_map>
+                <roughness>0.95</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="car_10">
+      <static>true</static>
+      <pose>27.10 7.50 0 0 0 0</pose>
+      <link name="body">
+        <collision name="col_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        </collision>
+        <visual name="vis_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <material>
+            <ambient>0.12 0.22 0.42 1</ambient>
+            <diffuse>0.12 0.22 0.42 1</diffuse>
+            <specular>0.35 0.35 0.35 1</specular>
+          </material>
+        </visual>
+        <visual name="vis_cabin">
+          <pose>-0.20 0 1.12 0 0 0</pose>
+          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+          <material>
+            <ambient>0.12 0.14 0.18 1</ambient>
+            <diffuse>0.16 0.19 0.24 1</diffuse>
+            <specular>0.5 0.5 0.5 1</specular>
+          </material>
+        </visual>
+        <visual name="apriltag_card">
+          <pose>0.62 0 1.34 0 0 0</pose>
+          <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>textures/tag36h11_10.png</albedo_map>
+                <roughness>0.95</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="car_11">
+      <static>true</static>
+      <pose>32.20 7.50 0 0 0 0</pose>
+      <link name="body">
+        <collision name="col_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        </collision>
+        <visual name="vis_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <material>
+            <ambient>0.68 0.14 0.16 1</ambient>
+            <diffuse>0.68 0.14 0.16 1</diffuse>
+            <specular>0.35 0.35 0.35 1</specular>
+          </material>
+        </visual>
+        <visual name="vis_cabin">
+          <pose>-0.20 0 1.12 0 0 0</pose>
+          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+          <material>
+            <ambient>0.12 0.14 0.18 1</ambient>
+            <diffuse>0.16 0.19 0.24 1</diffuse>
+            <specular>0.5 0.5 0.5 1</specular>
+          </material>
+        </visual>
+        <visual name="apriltag_card">
+          <pose>0.62 0 1.34 0 0 0</pose>
+          <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>textures/tag36h11_11.png</albedo_map>
+                <roughness>0.95</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="car_12">
+      <static>true</static>
+      <pose>4.00 17.00 0 0 0 0</pose>
+      <link name="body">
+        <collision name="col_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        </collision>
+        <visual name="vis_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <material>
+            <ambient>0.92 0.93 0.95 1</ambient>
+            <diffuse>0.92 0.93 0.95 1</diffuse>
+            <specular>0.35 0.35 0.35 1</specular>
+          </material>
+        </visual>
+        <visual name="vis_cabin">
+          <pose>-0.20 0 1.12 0 0 0</pose>
+          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+          <material>
+            <ambient>0.12 0.14 0.18 1</ambient>
+            <diffuse>0.16 0.19 0.24 1</diffuse>
+            <specular>0.5 0.5 0.5 1</specular>
+          </material>
+        </visual>
+        <visual name="apriltag_card">
+          <pose>0.62 0 1.34 0 0 0</pose>
+          <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>textures/tag36h11_12.png</albedo_map>
+                <roughness>0.95</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="car_13">
+      <static>true</static>
+      <pose>9.10 17.00 0 0 0 0</pose>
+      <link name="body">
+        <collision name="col_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        </collision>
+        <visual name="vis_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <material>
+            <ambient>0.72 0.75 0.78 1</ambient>
+            <diffuse>0.72 0.75 0.78 1</diffuse>
+            <specular>0.35 0.35 0.35 1</specular>
+          </material>
+        </visual>
+        <visual name="vis_cabin">
+          <pose>-0.20 0 1.12 0 0 0</pose>
+          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+          <material>
+            <ambient>0.12 0.14 0.18 1</ambient>
+            <diffuse>0.16 0.19 0.24 1</diffuse>
+            <specular>0.5 0.5 0.5 1</specular>
+          </material>
+        </visual>
+        <visual name="apriltag_card">
+          <pose>0.62 0 1.34 0 0 0</pose>
+          <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>textures/tag36h11_13.png</albedo_map>
+                <roughness>0.95</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="car_14">
+      <static>true</static>
+      <pose>14.20 17.00 0 0 0 0</pose>
+      <link name="body">
+        <collision name="col_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        </collision>
+        <visual name="vis_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <material>
+            <ambient>0.26 0.28 0.31 1</ambient>
+            <diffuse>0.26 0.28 0.31 1</diffuse>
+            <specular>0.35 0.35 0.35 1</specular>
+          </material>
+        </visual>
+        <visual name="vis_cabin">
+          <pose>-0.20 0 1.12 0 0 0</pose>
+          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+          <material>
+            <ambient>0.12 0.14 0.18 1</ambient>
+            <diffuse>0.16 0.19 0.24 1</diffuse>
+            <specular>0.5 0.5 0.5 1</specular>
+          </material>
+        </visual>
+        <visual name="apriltag_card">
+          <pose>0.62 0 1.34 0 0 0</pose>
+          <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>textures/tag36h11_14.png</albedo_map>
+                <roughness>0.95</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="car_15">
+      <static>true</static>
+      <pose>4.00 19.50 0 0 0 0</pose>
+      <link name="body">
+        <collision name="col_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        </collision>
+        <visual name="vis_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <material>
+            <ambient>0.10 0.11 0.13 1</ambient>
+            <diffuse>0.10 0.11 0.13 1</diffuse>
+            <specular>0.35 0.35 0.35 1</specular>
+          </material>
+        </visual>
+        <visual name="vis_cabin">
+          <pose>-0.20 0 1.12 0 0 0</pose>
+          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+          <material>
+            <ambient>0.12 0.14 0.18 1</ambient>
+            <diffuse>0.16 0.19 0.24 1</diffuse>
+            <specular>0.5 0.5 0.5 1</specular>
+          </material>
+        </visual>
+        <visual name="apriltag_card">
+          <pose>0.62 0 1.34 0 0 0</pose>
+          <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>textures/tag36h11_15.png</albedo_map>
+                <roughness>0.95</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="car_16">
+      <static>true</static>
+      <pose>9.10 19.50 0 0 0 0</pose>
+      <link name="body">
+        <collision name="col_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        </collision>
+        <visual name="vis_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <material>
+            <ambient>0.12 0.22 0.42 1</ambient>
+            <diffuse>0.12 0.22 0.42 1</diffuse>
+            <specular>0.35 0.35 0.35 1</specular>
+          </material>
+        </visual>
+        <visual name="vis_cabin">
+          <pose>-0.20 0 1.12 0 0 0</pose>
+          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+          <material>
+            <ambient>0.12 0.14 0.18 1</ambient>
+            <diffuse>0.16 0.19 0.24 1</diffuse>
+            <specular>0.5 0.5 0.5 1</specular>
+          </material>
+        </visual>
+        <visual name="apriltag_card">
+          <pose>0.62 0 1.34 0 0 0</pose>
+          <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>textures/tag36h11_16.png</albedo_map>
+                <roughness>0.95</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="car_17">
+      <static>true</static>
+      <pose>14.20 19.50 0 0 0 0</pose>
+      <link name="body">
+        <collision name="col_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        </collision>
+        <visual name="vis_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <material>
+            <ambient>0.68 0.14 0.16 1</ambient>
+            <diffuse>0.68 0.14 0.16 1</diffuse>
+            <specular>0.35 0.35 0.35 1</specular>
+          </material>
+        </visual>
+        <visual name="vis_cabin">
+          <pose>-0.20 0 1.12 0 0 0</pose>
+          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+          <material>
+            <ambient>0.12 0.14 0.18 1</ambient>
+            <diffuse>0.16 0.19 0.24 1</diffuse>
+            <specular>0.5 0.5 0.5 1</specular>
+          </material>
+        </visual>
+        <visual name="apriltag_card">
+          <pose>0.62 0 1.34 0 0 0</pose>
+          <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>textures/tag36h11_17.png</albedo_map>
+                <roughness>0.95</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="car_18">
+      <static>true</static>
+      <pose>22.00 17.00 0 0 0 0</pose>
+      <link name="body">
+        <collision name="col_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        </collision>
+        <visual name="vis_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <material>
+            <ambient>0.92 0.93 0.95 1</ambient>
+            <diffuse>0.92 0.93 0.95 1</diffuse>
+            <specular>0.35 0.35 0.35 1</specular>
+          </material>
+        </visual>
+        <visual name="vis_cabin">
+          <pose>-0.20 0 1.12 0 0 0</pose>
+          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+          <material>
+            <ambient>0.12 0.14 0.18 1</ambient>
+            <diffuse>0.16 0.19 0.24 1</diffuse>
+            <specular>0.5 0.5 0.5 1</specular>
+          </material>
+        </visual>
+        <visual name="apriltag_card">
+          <pose>0.62 0 1.34 0 0 0</pose>
+          <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>textures/tag36h11_18.png</albedo_map>
+                <roughness>0.95</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="car_19">
+      <static>true</static>
+      <pose>27.10 17.00 0 0 0 0</pose>
+      <link name="body">
+        <collision name="col_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        </collision>
+        <visual name="vis_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <material>
+            <ambient>0.72 0.75 0.78 1</ambient>
+            <diffuse>0.72 0.75 0.78 1</diffuse>
+            <specular>0.35 0.35 0.35 1</specular>
+          </material>
+        </visual>
+        <visual name="vis_cabin">
+          <pose>-0.20 0 1.12 0 0 0</pose>
+          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+          <material>
+            <ambient>0.12 0.14 0.18 1</ambient>
+            <diffuse>0.16 0.19 0.24 1</diffuse>
+            <specular>0.5 0.5 0.5 1</specular>
+          </material>
+        </visual>
+        <visual name="apriltag_card">
+          <pose>0.62 0 1.34 0 0 0</pose>
+          <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>textures/tag36h11_19.png</albedo_map>
+                <roughness>0.95</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="car_20">
+      <static>true</static>
+      <pose>32.20 17.00 0 0 0 0</pose>
+      <link name="body">
+        <collision name="col_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        </collision>
+        <visual name="vis_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <material>
+            <ambient>0.26 0.28 0.31 1</ambient>
+            <diffuse>0.26 0.28 0.31 1</diffuse>
+            <specular>0.35 0.35 0.35 1</specular>
+          </material>
+        </visual>
+        <visual name="vis_cabin">
+          <pose>-0.20 0 1.12 0 0 0</pose>
+          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+          <material>
+            <ambient>0.12 0.14 0.18 1</ambient>
+            <diffuse>0.16 0.19 0.24 1</diffuse>
+            <specular>0.5 0.5 0.5 1</specular>
+          </material>
+        </visual>
+        <visual name="apriltag_card">
+          <pose>0.62 0 1.34 0 0 0</pose>
+          <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>textures/tag36h11_20.png</albedo_map>
+                <roughness>0.95</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="car_21">
+      <static>true</static>
+      <pose>22.00 19.50 0 0 0 0</pose>
+      <link name="body">
+        <collision name="col_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        </collision>
+        <visual name="vis_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <material>
+            <ambient>0.10 0.11 0.13 1</ambient>
+            <diffuse>0.10 0.11 0.13 1</diffuse>
+            <specular>0.35 0.35 0.35 1</specular>
+          </material>
+        </visual>
+        <visual name="vis_cabin">
+          <pose>-0.20 0 1.12 0 0 0</pose>
+          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+          <material>
+            <ambient>0.12 0.14 0.18 1</ambient>
+            <diffuse>0.16 0.19 0.24 1</diffuse>
+            <specular>0.5 0.5 0.5 1</specular>
+          </material>
+        </visual>
+        <visual name="apriltag_card">
+          <pose>0.62 0 1.34 0 0 0</pose>
+          <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>textures/tag36h11_21.png</albedo_map>
+                <roughness>0.95</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="car_22">
+      <static>true</static>
+      <pose>27.10 19.50 0 0 0 0</pose>
+      <link name="body">
+        <collision name="col_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        </collision>
+        <visual name="vis_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <material>
+            <ambient>0.12 0.22 0.42 1</ambient>
+            <diffuse>0.12 0.22 0.42 1</diffuse>
+            <specular>0.35 0.35 0.35 1</specular>
+          </material>
+        </visual>
+        <visual name="vis_cabin">
+          <pose>-0.20 0 1.12 0 0 0</pose>
+          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+          <material>
+            <ambient>0.12 0.14 0.18 1</ambient>
+            <diffuse>0.16 0.19 0.24 1</diffuse>
+            <specular>0.5 0.5 0.5 1</specular>
+          </material>
+        </visual>
+        <visual name="apriltag_card">
+          <pose>0.62 0 1.34 0 0 0</pose>
+          <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>textures/tag36h11_22.png</albedo_map>
+                <roughness>0.95</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="car_23">
+      <static>true</static>
+      <pose>32.20 19.50 0 0 0 0</pose>
+      <link name="body">
+        <collision name="col_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        </collision>
+        <visual name="vis_chassis">
+          <pose>0 0 0.55 0 0 0</pose>
+          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <material>
+            <ambient>0.68 0.14 0.16 1</ambient>
+            <diffuse>0.68 0.14 0.16 1</diffuse>
+            <specular>0.35 0.35 0.35 1</specular>
+          </material>
+        </visual>
+        <visual name="vis_cabin">
+          <pose>-0.20 0 1.12 0 0 0</pose>
+          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+          <material>
+            <ambient>0.12 0.14 0.18 1</ambient>
+            <diffuse>0.16 0.19 0.24 1</diffuse>
+            <specular>0.5 0.5 0.5 1</specular>
+          </material>
+        </visual>
+        <visual name="apriltag_card">
+          <pose>0.62 0 1.34 0 0 0</pose>
+          <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>textures/tag36h11_23.png</albedo_map>
+                <roughness>0.95</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="car_tarped_edgecase">
+      <static>true</static>
+      <pose>16.50 25.50 0 0 0 0</pose>
+      <link name="body">
+        <collision name="col_tarp">
+          <pose>0 0 0.76 0 0 0</pose>
+          <geometry><box><size>4.55 1.92 1.52</size></box></geometry>
+        </collision>
+        <visual name="vis_tarp">
+          <pose>0 0 0.76 0 0 0</pose>
+          <geometry><box><size>4.55 1.92 1.52</size></box></geometry>
+          <material>
+            <ambient>0.55 0.57 0.60 1</ambient>
+            <diffuse>0.62 0.64 0.68 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

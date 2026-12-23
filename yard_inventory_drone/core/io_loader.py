@@ -17,6 +17,7 @@ from typing import Any, Mapping, Optional, Sequence, Union
 import yaml
 
 from .models import ExpectedSnapshot, FlightRoute, SlotAssignmentRecord, YardMap
+from .sdf_parser import load_yard_map_from_sdf
 
 PathLike = Union[str, Path]
 
@@ -39,8 +40,11 @@ def _load_structured_file(path: PathLike) -> Mapping[str, Any]:
 
 
 def load_yard_map(path: PathLike) -> YardMap:
-    """Load and validate a preloaded YardMap definition from YAML or JSON."""
-    return YardMap.model_validate(_load_structured_file(path))
+    """Load and validate a preloaded YardMap definition from YAML, JSON, or Gazebo SDF."""
+    file_path = Path(path)
+    if file_path.suffix.lower() == '.sdf':
+        return load_yard_map_from_sdf(file_path)
+    return YardMap.model_validate(_load_structured_file(file_path))
 
 
 def load_flight_route(path: PathLike) -> FlightRoute:

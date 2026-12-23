@@ -14,6 +14,8 @@ setup(
         (os.path.join('share', package_name, 'launch'), glob('launch/*.launch.py')),
         (os.path.join('share', package_name, 'config'), glob('config/*.yaml')),
         (os.path.join('share', package_name, 'config', 'v0_demo'), glob('config/v0_demo/*.yaml')),
+        (os.path.join('share', package_name, 'config', 'v0_sdf'), glob('config/v0_sdf/*.yaml')),
+        (os.path.join('share', package_name, 'worlds'), glob('yard_inventory_drone/worlds/*')),
     ],
     install_requires=['setuptools', 'PyYAML', 'pydantic'],
     zip_safe=True,

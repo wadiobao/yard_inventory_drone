@@ -1,0 +1,34 @@
+# Frozen GP Snapshot matching yard_inventory_world.sdf (24 tagged cars + 1 tarped edge-case car)
+batch_id: "BATCH-SDF-20261223-001"
+yard_id: "yard_inventory_world"
+locked_at: "2026-12-23T08:30:00Z"
+
+expected_vehicles:
+  - { vin: "VIN-SDF-0000", expected_slot_id: "car_00", vehicle_type: "car", apriltag_id: 0 }
+  - { vin: "VIN-SDF-0001", expected_slot_id: "car_01", vehicle_type: "car", apriltag_id: 1 }
+  - { vin: "VIN-SDF-0002", expected_slot_id: "car_02", vehicle_type: "car", apriltag_id: 2 }
+  - { vin: "VIN-SDF-0003", expected_slot_id: "car_03", vehicle_type: "car", apriltag_id: 3 }
+  - { vin: "VIN-SDF-0004", expected_slot_id: "car_04", vehicle_type: "car", apriltag_id: 4 }
+  - { vin: "VIN-SDF-0005", expected_slot_id: "car_05", vehicle_type: "car", apriltag_id: 5 }
+  - { vin: "VIN-SDF-0006", expected_slot_id: "car_06", vehicle_type: "car", apriltag_id: 6 }
+  - { vin: "VIN-SDF-0007", expected_slot_id: "car_07", vehicle_type: "car", apriltag_id: 7 }
+  - { vin: "VIN-SDF-0008", expected_slot_id: "car_08", vehicle_type: "car", apriltag_id: 8 }
+  - { vin: "VIN-SDF-0009", expected_slot_id: "car_09", vehicle_type: "car", apriltag_id: 9 }
+  - { vin: "VIN-SDF-0010", expected_slot_id: "car_10", vehicle_type: "car", apriltag_id: 10 }
+  - { vin: "VIN-SDF-0011", expected_slot_id: "car_11", vehicle_type: "car", apriltag_id: 11 }
+  - { vin: "VIN-SDF-0012", expected_slot_id: "car_12", vehicle_type: "car", apriltag_id: 12 }
+  - { vin: "VIN-SDF-0013", expected_slot_id: "car_13", vehicle_type: "car", apriltag_id: 13 }
+  - { vin: "VIN-SDF-0014", expected_slot_id: "car_14", vehicle_type: "car", apriltag_id: 14 }
+  - { vin: "VIN-SDF-0015", expected_slot_id: "car_15", vehicle_type: "car", apriltag_id: 15 }
+  - { vin: "VIN-SDF-0016", expected_slot_id: "car_16", vehicle_type: "car", apriltag_id: 16 }
+  - { vin: "VIN-SDF-0017", expected_slot_id: "car_17", vehicle_type: "car", apriltag_id: 17 }
+  - { vin: "VIN-SDF-0018", expected_slot_id: "car_18", vehicle_type: "car", apriltag_id: 18 }
+  - { vin: "VIN-SDF-0019", expected_slot_id: "car_19", vehicle_type: "car", apriltag_id: 19 }
+  - { vin: "VIN-SDF-0020", expected_slot_id: "car_20", vehicle_type: "car", apriltag_id: 20 }
+  - { vin: "VIN-SDF-0021", expected_slot_id: "car_21", vehicle_type: "car", apriltag_id: 21 }
+  - { vin: "VIN-SDF-0022", expected_slot_id: "car_22", vehicle_type: "car", apriltag_id: 22 }
+  - { vin: "VIN-SDF-0023", expected_slot_id: "car_23", vehicle_type: "car", apriltag_id: 23 }
+  # Tarped vehicle without visible AprilTag/QR -> must be flagged THIEU / manual verification
+  - { vin: "VIN-SDF-TARP", expected_slot_id: "car_tarped_edgecase", vehicle_type: "car", plate: null }
+
+system_catalog: []
