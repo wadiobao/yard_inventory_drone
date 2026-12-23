@@ -30,7 +30,6 @@ setup(
     maintainer_email='developer@example.com',
     description='Autonomous drone yard inventory package (v0 pre-mapped route + AprilTag/QR + 6-state reconciliation).',
     license='MIT',
-    tests_require=['pytest'],
     entry_points={
         'console_scripts': [
             'mission_node = yard_inventory_drone.mission_node:main',

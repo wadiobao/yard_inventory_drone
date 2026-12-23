@@ -135,13 +135,11 @@ export GZ_SIM_RESOURCE_PATH="${WORLD_SHARE}:${GZ_SIM_RESOURCE_PATH:-}"
 if [[ "${SKIP_DRY_RUN}" -eq 0 ]]; then
     log_info "Step 6/6: Running ROS 2 dry_run smoke test on yard_inventory_world.sdf..."
     TMP_LOG_DIR="$(mktemp -d)"
-    set +e
+    LAUNCH_RC=0
     timeout --signal=SIGINT 25 \
         ros2 launch yard_inventory_drone yard_scan.launch.py \
         dry_run:=true \
-        > "${TMP_LOG_DIR}/dry_run.log" 2>&1
-    LAUNCH_RC=$?
-    set -e
+        > "${TMP_LOG_DIR}/dry_run.log" 2>&1 || LAUNCH_RC=$?
     cat "${TMP_LOG_DIR}/dry_run.log"
     FOUND_DONE=0
     if grep -Fq "DRY_RUN completed." "${TMP_LOG_DIR}/dry_run.log"; then
