@@ -60,11 +60,14 @@ if [[ "${REBUILD_ON_START:-0}" == "1" ]]; then
     )
 fi
 
-# 3. Install yard_inventory_world.sdf + 24 AprilTag textures into PX4 Gazebo worlds dir
+# 3. Install yard_inventory_world.sdf + 24 AprilTag textures + 3D Xanh SM meshes into PX4 Gazebo worlds dir
 WORLD_SHARE="/ros2_ws/install/yard_inventory_drone/share/yard_inventory_drone/worlds"
 PX4_WORLDS="/opt/px4-gazebo/share/gz/worlds"
 cp "${WORLD_SHARE}/yard_inventory_world.sdf" "${PX4_WORLDS}/yard_inventory_world.sdf"
 cp -r "${WORLD_SHARE}/textures" "${PX4_WORLDS}/"
+if [[ -d "${WORLD_SHARE}/models" ]]; then
+    cp -r "${WORLD_SHARE}/models" "${PX4_WORLDS}/"
+fi
 
 # 4. Launch PX4 SITL + Gazebo Harmonic GUI using clean system PATH (/usr/bin/gz = Harmonic 8.x)
 log_info "Starting PX4 SITL + Gazebo Harmonic (model=${PX4_SIM_MODEL:-gz_x500_mono_cam_down}, world=${PX4_GZ_WORLD:-yard_inventory_world})..."

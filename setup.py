@@ -23,6 +23,10 @@ setup(
             os.path.join('share', package_name, 'worlds', 'textures'),
             glob('yard_inventory_drone/worlds/textures/*.png'),
         ),
+        (
+            os.path.join('share', package_name, 'worlds', 'models', 'xanhsm_vfe34', 'meshes'),
+            glob('yard_inventory_drone/worlds/models/xanhsm_vfe34/meshes/*.obj'),
+        ),
     ],
     install_requires=['setuptools', 'PyYAML', 'pydantic'],
     zip_safe=True,

@@ -36,7 +36,7 @@ perception_node:
     # Nadir (-90 deg) camera projection parameters
     focal_length_px: 1100.0
     ground_elevation_m: 0.0
-    vehicle_height_m: 1.3
+    vehicle_height_m: 1.51
     output_csv: "yard_inventory_results.csv"
     reconciliation_output_json: "reconciliation_report.json"
     # Continuous scan evidence capture & unique-code frame selection

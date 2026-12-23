@@ -127,29 +127,71 @@
       <pose>4.00 5.00 0 0 0 0</pose>
       <link name="body">
         <collision name="col_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry><box><size>4.30 1.77 1.58</size></box></geometry>
         </collision>
-        <visual name="vis_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        <visual name="xanhsm_body">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_body.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.92 0.93 0.95 1</ambient>
-            <diffuse>0.92 0.93 0.95 1</diffuse>
-            <specular>0.35 0.35 0.35 1</specular>
+            <ambient>0.00 0.74 0.77 1</ambient>
+            <diffuse>0.00 0.76 0.79 1</diffuse>
+            <specular>0.45 0.55 0.55 1</specular>
+            <pbr><metal><roughness>0.28</roughness><metalness>0.35</metalness></metal></pbr>
           </material>
         </visual>
-        <visual name="vis_cabin">
-          <pose>-0.20 0 1.12 0 0 0</pose>
-          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+        <visual name="xanhsm_glass">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_glass.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.12 0.14 0.18 1</ambient>
-            <diffuse>0.16 0.19 0.24 1</diffuse>
-            <specular>0.5 0.5 0.5 1</specular>
+            <ambient>0.08 0.11 0.16 1</ambient>
+            <diffuse>0.10 0.14 0.20 1</diffuse>
+            <specular>0.75 0.78 0.82 1</specular>
+            <pbr><metal><roughness>0.08</roughness><metalness>0.20</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_trim_tires">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_trim_tires.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.12 0.13 0.15 1</ambient>
+            <diffuse>0.15 0.16 0.18 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <pbr><metal><roughness>0.85</roughness><metalness>0.05</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_rims">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_rims.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.72 0.75 0.79 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.85 0.85 0.85 1</specular>
+            <pbr><metal><roughness>0.22</roughness><metalness>0.85</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_front">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_front.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.95 0.99 1.0 1</ambient>
+            <diffuse>0.95 0.99 1.0 1</diffuse>
+            <emissive>0.85 0.95 1.0 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_rear">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_rear.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.85 0.10 0.12 1</ambient>
+            <diffuse>0.90 0.12 0.14 1</diffuse>
+            <emissive>0.75 0.08 0.10 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_taxi_sign">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_taxi_sign.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.82 1.00 0.98 1</ambient>
+            <diffuse>0.85 1.00 0.98 1</diffuse>
+            <emissive>0.30 0.88 0.85 1</emissive>
           </material>
         </visual>
         <visual name="apriltag_card">
-          <pose>0.62 0 1.34 0 0 0</pose>
+          <pose>0.62 0 1.51 0 0 0</pose>
           <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
           <material>
             <ambient>1 1 1 1</ambient>
@@ -171,29 +213,71 @@
       <pose>9.10 5.00 0 0 0 0</pose>
       <link name="body">
         <collision name="col_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry><box><size>4.30 1.77 1.58</size></box></geometry>
         </collision>
-        <visual name="vis_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        <visual name="xanhsm_body">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_body.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.72 0.75 0.78 1</ambient>
-            <diffuse>0.72 0.75 0.78 1</diffuse>
-            <specular>0.35 0.35 0.35 1</specular>
+            <ambient>0.00 0.74 0.77 1</ambient>
+            <diffuse>0.00 0.76 0.79 1</diffuse>
+            <specular>0.45 0.55 0.55 1</specular>
+            <pbr><metal><roughness>0.28</roughness><metalness>0.35</metalness></metal></pbr>
           </material>
         </visual>
-        <visual name="vis_cabin">
-          <pose>-0.20 0 1.12 0 0 0</pose>
-          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+        <visual name="xanhsm_glass">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_glass.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.12 0.14 0.18 1</ambient>
-            <diffuse>0.16 0.19 0.24 1</diffuse>
-            <specular>0.5 0.5 0.5 1</specular>
+            <ambient>0.08 0.11 0.16 1</ambient>
+            <diffuse>0.10 0.14 0.20 1</diffuse>
+            <specular>0.75 0.78 0.82 1</specular>
+            <pbr><metal><roughness>0.08</roughness><metalness>0.20</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_trim_tires">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_trim_tires.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.12 0.13 0.15 1</ambient>
+            <diffuse>0.15 0.16 0.18 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <pbr><metal><roughness>0.85</roughness><metalness>0.05</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_rims">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_rims.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.72 0.75 0.79 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.85 0.85 0.85 1</specular>
+            <pbr><metal><roughness>0.22</roughness><metalness>0.85</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_front">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_front.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.95 0.99 1.0 1</ambient>
+            <diffuse>0.95 0.99 1.0 1</diffuse>
+            <emissive>0.85 0.95 1.0 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_rear">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_rear.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.85 0.10 0.12 1</ambient>
+            <diffuse>0.90 0.12 0.14 1</diffuse>
+            <emissive>0.75 0.08 0.10 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_taxi_sign">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_taxi_sign.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.82 1.00 0.98 1</ambient>
+            <diffuse>0.85 1.00 0.98 1</diffuse>
+            <emissive>0.30 0.88 0.85 1</emissive>
           </material>
         </visual>
         <visual name="apriltag_card">
-          <pose>0.62 0 1.34 0 0 0</pose>
+          <pose>0.62 0 1.51 0 0 0</pose>
           <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
           <material>
             <ambient>1 1 1 1</ambient>
@@ -215,29 +299,71 @@
       <pose>14.20 5.00 0 0 0 0</pose>
       <link name="body">
         <collision name="col_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry><box><size>4.30 1.77 1.58</size></box></geometry>
         </collision>
-        <visual name="vis_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        <visual name="xanhsm_body">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_body.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.26 0.28 0.31 1</ambient>
-            <diffuse>0.26 0.28 0.31 1</diffuse>
-            <specular>0.35 0.35 0.35 1</specular>
+            <ambient>0.00 0.74 0.77 1</ambient>
+            <diffuse>0.00 0.76 0.79 1</diffuse>
+            <specular>0.45 0.55 0.55 1</specular>
+            <pbr><metal><roughness>0.28</roughness><metalness>0.35</metalness></metal></pbr>
           </material>
         </visual>
-        <visual name="vis_cabin">
-          <pose>-0.20 0 1.12 0 0 0</pose>
-          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+        <visual name="xanhsm_glass">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_glass.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.12 0.14 0.18 1</ambient>
-            <diffuse>0.16 0.19 0.24 1</diffuse>
-            <specular>0.5 0.5 0.5 1</specular>
+            <ambient>0.08 0.11 0.16 1</ambient>
+            <diffuse>0.10 0.14 0.20 1</diffuse>
+            <specular>0.75 0.78 0.82 1</specular>
+            <pbr><metal><roughness>0.08</roughness><metalness>0.20</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_trim_tires">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_trim_tires.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.12 0.13 0.15 1</ambient>
+            <diffuse>0.15 0.16 0.18 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <pbr><metal><roughness>0.85</roughness><metalness>0.05</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_rims">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_rims.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.72 0.75 0.79 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.85 0.85 0.85 1</specular>
+            <pbr><metal><roughness>0.22</roughness><metalness>0.85</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_front">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_front.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.95 0.99 1.0 1</ambient>
+            <diffuse>0.95 0.99 1.0 1</diffuse>
+            <emissive>0.85 0.95 1.0 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_rear">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_rear.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.85 0.10 0.12 1</ambient>
+            <diffuse>0.90 0.12 0.14 1</diffuse>
+            <emissive>0.75 0.08 0.10 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_taxi_sign">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_taxi_sign.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.82 1.00 0.98 1</ambient>
+            <diffuse>0.85 1.00 0.98 1</diffuse>
+            <emissive>0.30 0.88 0.85 1</emissive>
           </material>
         </visual>
         <visual name="apriltag_card">
-          <pose>0.62 0 1.34 0 0 0</pose>
+          <pose>0.62 0 1.51 0 0 0</pose>
           <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
           <material>
             <ambient>1 1 1 1</ambient>
@@ -259,29 +385,71 @@
       <pose>4.00 7.50 0 0 0 0</pose>
       <link name="body">
         <collision name="col_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry><box><size>4.30 1.77 1.58</size></box></geometry>
         </collision>
-        <visual name="vis_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        <visual name="xanhsm_body">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_body.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.10 0.11 0.13 1</ambient>
-            <diffuse>0.10 0.11 0.13 1</diffuse>
-            <specular>0.35 0.35 0.35 1</specular>
+            <ambient>0.00 0.74 0.77 1</ambient>
+            <diffuse>0.00 0.76 0.79 1</diffuse>
+            <specular>0.45 0.55 0.55 1</specular>
+            <pbr><metal><roughness>0.28</roughness><metalness>0.35</metalness></metal></pbr>
           </material>
         </visual>
-        <visual name="vis_cabin">
-          <pose>-0.20 0 1.12 0 0 0</pose>
-          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+        <visual name="xanhsm_glass">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_glass.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.12 0.14 0.18 1</ambient>
-            <diffuse>0.16 0.19 0.24 1</diffuse>
-            <specular>0.5 0.5 0.5 1</specular>
+            <ambient>0.08 0.11 0.16 1</ambient>
+            <diffuse>0.10 0.14 0.20 1</diffuse>
+            <specular>0.75 0.78 0.82 1</specular>
+            <pbr><metal><roughness>0.08</roughness><metalness>0.20</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_trim_tires">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_trim_tires.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.12 0.13 0.15 1</ambient>
+            <diffuse>0.15 0.16 0.18 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <pbr><metal><roughness>0.85</roughness><metalness>0.05</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_rims">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_rims.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.72 0.75 0.79 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.85 0.85 0.85 1</specular>
+            <pbr><metal><roughness>0.22</roughness><metalness>0.85</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_front">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_front.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.95 0.99 1.0 1</ambient>
+            <diffuse>0.95 0.99 1.0 1</diffuse>
+            <emissive>0.85 0.95 1.0 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_rear">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_rear.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.85 0.10 0.12 1</ambient>
+            <diffuse>0.90 0.12 0.14 1</diffuse>
+            <emissive>0.75 0.08 0.10 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_taxi_sign">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_taxi_sign.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.82 1.00 0.98 1</ambient>
+            <diffuse>0.85 1.00 0.98 1</diffuse>
+            <emissive>0.30 0.88 0.85 1</emissive>
           </material>
         </visual>
         <visual name="apriltag_card">
-          <pose>0.62 0 1.34 0 0 0</pose>
+          <pose>0.62 0 1.51 0 0 0</pose>
           <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
           <material>
             <ambient>1 1 1 1</ambient>
@@ -303,29 +471,71 @@
       <pose>9.10 7.50 0 0 0 0</pose>
       <link name="body">
         <collision name="col_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry><box><size>4.30 1.77 1.58</size></box></geometry>
         </collision>
-        <visual name="vis_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        <visual name="xanhsm_body">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_body.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.12 0.22 0.42 1</ambient>
-            <diffuse>0.12 0.22 0.42 1</diffuse>
-            <specular>0.35 0.35 0.35 1</specular>
+            <ambient>0.00 0.74 0.77 1</ambient>
+            <diffuse>0.00 0.76 0.79 1</diffuse>
+            <specular>0.45 0.55 0.55 1</specular>
+            <pbr><metal><roughness>0.28</roughness><metalness>0.35</metalness></metal></pbr>
           </material>
         </visual>
-        <visual name="vis_cabin">
-          <pose>-0.20 0 1.12 0 0 0</pose>
-          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+        <visual name="xanhsm_glass">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_glass.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.12 0.14 0.18 1</ambient>
-            <diffuse>0.16 0.19 0.24 1</diffuse>
-            <specular>0.5 0.5 0.5 1</specular>
+            <ambient>0.08 0.11 0.16 1</ambient>
+            <diffuse>0.10 0.14 0.20 1</diffuse>
+            <specular>0.75 0.78 0.82 1</specular>
+            <pbr><metal><roughness>0.08</roughness><metalness>0.20</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_trim_tires">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_trim_tires.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.12 0.13 0.15 1</ambient>
+            <diffuse>0.15 0.16 0.18 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <pbr><metal><roughness>0.85</roughness><metalness>0.05</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_rims">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_rims.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.72 0.75 0.79 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.85 0.85 0.85 1</specular>
+            <pbr><metal><roughness>0.22</roughness><metalness>0.85</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_front">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_front.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.95 0.99 1.0 1</ambient>
+            <diffuse>0.95 0.99 1.0 1</diffuse>
+            <emissive>0.85 0.95 1.0 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_rear">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_rear.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.85 0.10 0.12 1</ambient>
+            <diffuse>0.90 0.12 0.14 1</diffuse>
+            <emissive>0.75 0.08 0.10 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_taxi_sign">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_taxi_sign.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.82 1.00 0.98 1</ambient>
+            <diffuse>0.85 1.00 0.98 1</diffuse>
+            <emissive>0.30 0.88 0.85 1</emissive>
           </material>
         </visual>
         <visual name="apriltag_card">
-          <pose>0.62 0 1.34 0 0 0</pose>
+          <pose>0.62 0 1.51 0 0 0</pose>
           <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
           <material>
             <ambient>1 1 1 1</ambient>
@@ -347,29 +557,71 @@
       <pose>14.20 7.50 0 0 0 0</pose>
       <link name="body">
         <collision name="col_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry><box><size>4.30 1.77 1.58</size></box></geometry>
         </collision>
-        <visual name="vis_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        <visual name="xanhsm_body">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_body.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.68 0.14 0.16 1</ambient>
-            <diffuse>0.68 0.14 0.16 1</diffuse>
-            <specular>0.35 0.35 0.35 1</specular>
+            <ambient>0.00 0.74 0.77 1</ambient>
+            <diffuse>0.00 0.76 0.79 1</diffuse>
+            <specular>0.45 0.55 0.55 1</specular>
+            <pbr><metal><roughness>0.28</roughness><metalness>0.35</metalness></metal></pbr>
           </material>
         </visual>
-        <visual name="vis_cabin">
-          <pose>-0.20 0 1.12 0 0 0</pose>
-          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+        <visual name="xanhsm_glass">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_glass.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.12 0.14 0.18 1</ambient>
-            <diffuse>0.16 0.19 0.24 1</diffuse>
-            <specular>0.5 0.5 0.5 1</specular>
+            <ambient>0.08 0.11 0.16 1</ambient>
+            <diffuse>0.10 0.14 0.20 1</diffuse>
+            <specular>0.75 0.78 0.82 1</specular>
+            <pbr><metal><roughness>0.08</roughness><metalness>0.20</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_trim_tires">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_trim_tires.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.12 0.13 0.15 1</ambient>
+            <diffuse>0.15 0.16 0.18 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <pbr><metal><roughness>0.85</roughness><metalness>0.05</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_rims">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_rims.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.72 0.75 0.79 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.85 0.85 0.85 1</specular>
+            <pbr><metal><roughness>0.22</roughness><metalness>0.85</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_front">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_front.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.95 0.99 1.0 1</ambient>
+            <diffuse>0.95 0.99 1.0 1</diffuse>
+            <emissive>0.85 0.95 1.0 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_rear">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_rear.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.85 0.10 0.12 1</ambient>
+            <diffuse>0.90 0.12 0.14 1</diffuse>
+            <emissive>0.75 0.08 0.10 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_taxi_sign">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_taxi_sign.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.82 1.00 0.98 1</ambient>
+            <diffuse>0.85 1.00 0.98 1</diffuse>
+            <emissive>0.30 0.88 0.85 1</emissive>
           </material>
         </visual>
         <visual name="apriltag_card">
-          <pose>0.62 0 1.34 0 0 0</pose>
+          <pose>0.62 0 1.51 0 0 0</pose>
           <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
           <material>
             <ambient>1 1 1 1</ambient>
@@ -391,29 +643,71 @@
       <pose>22.00 5.00 0 0 0 0</pose>
       <link name="body">
         <collision name="col_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry><box><size>4.30 1.77 1.58</size></box></geometry>
         </collision>
-        <visual name="vis_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        <visual name="xanhsm_body">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_body.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.92 0.93 0.95 1</ambient>
-            <diffuse>0.92 0.93 0.95 1</diffuse>
-            <specular>0.35 0.35 0.35 1</specular>
+            <ambient>0.00 0.74 0.77 1</ambient>
+            <diffuse>0.00 0.76 0.79 1</diffuse>
+            <specular>0.45 0.55 0.55 1</specular>
+            <pbr><metal><roughness>0.28</roughness><metalness>0.35</metalness></metal></pbr>
           </material>
         </visual>
-        <visual name="vis_cabin">
-          <pose>-0.20 0 1.12 0 0 0</pose>
-          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+        <visual name="xanhsm_glass">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_glass.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.12 0.14 0.18 1</ambient>
-            <diffuse>0.16 0.19 0.24 1</diffuse>
-            <specular>0.5 0.5 0.5 1</specular>
+            <ambient>0.08 0.11 0.16 1</ambient>
+            <diffuse>0.10 0.14 0.20 1</diffuse>
+            <specular>0.75 0.78 0.82 1</specular>
+            <pbr><metal><roughness>0.08</roughness><metalness>0.20</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_trim_tires">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_trim_tires.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.12 0.13 0.15 1</ambient>
+            <diffuse>0.15 0.16 0.18 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <pbr><metal><roughness>0.85</roughness><metalness>0.05</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_rims">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_rims.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.72 0.75 0.79 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.85 0.85 0.85 1</specular>
+            <pbr><metal><roughness>0.22</roughness><metalness>0.85</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_front">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_front.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.95 0.99 1.0 1</ambient>
+            <diffuse>0.95 0.99 1.0 1</diffuse>
+            <emissive>0.85 0.95 1.0 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_rear">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_rear.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.85 0.10 0.12 1</ambient>
+            <diffuse>0.90 0.12 0.14 1</diffuse>
+            <emissive>0.75 0.08 0.10 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_taxi_sign">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_taxi_sign.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.82 1.00 0.98 1</ambient>
+            <diffuse>0.85 1.00 0.98 1</diffuse>
+            <emissive>0.30 0.88 0.85 1</emissive>
           </material>
         </visual>
         <visual name="apriltag_card">
-          <pose>0.62 0 1.34 0 0 0</pose>
+          <pose>0.62 0 1.51 0 0 0</pose>
           <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
           <material>
             <ambient>1 1 1 1</ambient>
@@ -435,29 +729,71 @@
       <pose>27.10 5.00 0 0 0 0</pose>
       <link name="body">
         <collision name="col_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry><box><size>4.30 1.77 1.58</size></box></geometry>
         </collision>
-        <visual name="vis_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        <visual name="xanhsm_body">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_body.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.72 0.75 0.78 1</ambient>
-            <diffuse>0.72 0.75 0.78 1</diffuse>
-            <specular>0.35 0.35 0.35 1</specular>
+            <ambient>0.00 0.74 0.77 1</ambient>
+            <diffuse>0.00 0.76 0.79 1</diffuse>
+            <specular>0.45 0.55 0.55 1</specular>
+            <pbr><metal><roughness>0.28</roughness><metalness>0.35</metalness></metal></pbr>
           </material>
         </visual>
-        <visual name="vis_cabin">
-          <pose>-0.20 0 1.12 0 0 0</pose>
-          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+        <visual name="xanhsm_glass">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_glass.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.12 0.14 0.18 1</ambient>
-            <diffuse>0.16 0.19 0.24 1</diffuse>
-            <specular>0.5 0.5 0.5 1</specular>
+            <ambient>0.08 0.11 0.16 1</ambient>
+            <diffuse>0.10 0.14 0.20 1</diffuse>
+            <specular>0.75 0.78 0.82 1</specular>
+            <pbr><metal><roughness>0.08</roughness><metalness>0.20</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_trim_tires">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_trim_tires.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.12 0.13 0.15 1</ambient>
+            <diffuse>0.15 0.16 0.18 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <pbr><metal><roughness>0.85</roughness><metalness>0.05</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_rims">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_rims.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.72 0.75 0.79 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.85 0.85 0.85 1</specular>
+            <pbr><metal><roughness>0.22</roughness><metalness>0.85</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_front">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_front.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.95 0.99 1.0 1</ambient>
+            <diffuse>0.95 0.99 1.0 1</diffuse>
+            <emissive>0.85 0.95 1.0 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_rear">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_rear.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.85 0.10 0.12 1</ambient>
+            <diffuse>0.90 0.12 0.14 1</diffuse>
+            <emissive>0.75 0.08 0.10 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_taxi_sign">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_taxi_sign.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.82 1.00 0.98 1</ambient>
+            <diffuse>0.85 1.00 0.98 1</diffuse>
+            <emissive>0.30 0.88 0.85 1</emissive>
           </material>
         </visual>
         <visual name="apriltag_card">
-          <pose>0.62 0 1.34 0 0 0</pose>
+          <pose>0.62 0 1.51 0 0 0</pose>
           <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
           <material>
             <ambient>1 1 1 1</ambient>
@@ -479,29 +815,71 @@
       <pose>32.20 5.00 0 0 0 0</pose>
       <link name="body">
         <collision name="col_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry><box><size>4.30 1.77 1.58</size></box></geometry>
         </collision>
-        <visual name="vis_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        <visual name="xanhsm_body">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_body.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.26 0.28 0.31 1</ambient>
-            <diffuse>0.26 0.28 0.31 1</diffuse>
-            <specular>0.35 0.35 0.35 1</specular>
+            <ambient>0.00 0.74 0.77 1</ambient>
+            <diffuse>0.00 0.76 0.79 1</diffuse>
+            <specular>0.45 0.55 0.55 1</specular>
+            <pbr><metal><roughness>0.28</roughness><metalness>0.35</metalness></metal></pbr>
           </material>
         </visual>
-        <visual name="vis_cabin">
-          <pose>-0.20 0 1.12 0 0 0</pose>
-          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+        <visual name="xanhsm_glass">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_glass.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.12 0.14 0.18 1</ambient>
-            <diffuse>0.16 0.19 0.24 1</diffuse>
-            <specular>0.5 0.5 0.5 1</specular>
+            <ambient>0.08 0.11 0.16 1</ambient>
+            <diffuse>0.10 0.14 0.20 1</diffuse>
+            <specular>0.75 0.78 0.82 1</specular>
+            <pbr><metal><roughness>0.08</roughness><metalness>0.20</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_trim_tires">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_trim_tires.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.12 0.13 0.15 1</ambient>
+            <diffuse>0.15 0.16 0.18 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <pbr><metal><roughness>0.85</roughness><metalness>0.05</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_rims">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_rims.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.72 0.75 0.79 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.85 0.85 0.85 1</specular>
+            <pbr><metal><roughness>0.22</roughness><metalness>0.85</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_front">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_front.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.95 0.99 1.0 1</ambient>
+            <diffuse>0.95 0.99 1.0 1</diffuse>
+            <emissive>0.85 0.95 1.0 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_rear">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_rear.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.85 0.10 0.12 1</ambient>
+            <diffuse>0.90 0.12 0.14 1</diffuse>
+            <emissive>0.75 0.08 0.10 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_taxi_sign">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_taxi_sign.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.82 1.00 0.98 1</ambient>
+            <diffuse>0.85 1.00 0.98 1</diffuse>
+            <emissive>0.30 0.88 0.85 1</emissive>
           </material>
         </visual>
         <visual name="apriltag_card">
-          <pose>0.62 0 1.34 0 0 0</pose>
+          <pose>0.62 0 1.51 0 0 0</pose>
           <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
           <material>
             <ambient>1 1 1 1</ambient>
@@ -523,29 +901,71 @@
       <pose>22.00 7.50 0 0 0 0</pose>
       <link name="body">
         <collision name="col_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry><box><size>4.30 1.77 1.58</size></box></geometry>
         </collision>
-        <visual name="vis_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        <visual name="xanhsm_body">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_body.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.10 0.11 0.13 1</ambient>
-            <diffuse>0.10 0.11 0.13 1</diffuse>
-            <specular>0.35 0.35 0.35 1</specular>
+            <ambient>0.00 0.74 0.77 1</ambient>
+            <diffuse>0.00 0.76 0.79 1</diffuse>
+            <specular>0.45 0.55 0.55 1</specular>
+            <pbr><metal><roughness>0.28</roughness><metalness>0.35</metalness></metal></pbr>
           </material>
         </visual>
-        <visual name="vis_cabin">
-          <pose>-0.20 0 1.12 0 0 0</pose>
-          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+        <visual name="xanhsm_glass">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_glass.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.12 0.14 0.18 1</ambient>
-            <diffuse>0.16 0.19 0.24 1</diffuse>
-            <specular>0.5 0.5 0.5 1</specular>
+            <ambient>0.08 0.11 0.16 1</ambient>
+            <diffuse>0.10 0.14 0.20 1</diffuse>
+            <specular>0.75 0.78 0.82 1</specular>
+            <pbr><metal><roughness>0.08</roughness><metalness>0.20</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_trim_tires">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_trim_tires.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.12 0.13 0.15 1</ambient>
+            <diffuse>0.15 0.16 0.18 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <pbr><metal><roughness>0.85</roughness><metalness>0.05</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_rims">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_rims.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.72 0.75 0.79 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.85 0.85 0.85 1</specular>
+            <pbr><metal><roughness>0.22</roughness><metalness>0.85</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_front">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_front.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.95 0.99 1.0 1</ambient>
+            <diffuse>0.95 0.99 1.0 1</diffuse>
+            <emissive>0.85 0.95 1.0 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_rear">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_rear.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.85 0.10 0.12 1</ambient>
+            <diffuse>0.90 0.12 0.14 1</diffuse>
+            <emissive>0.75 0.08 0.10 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_taxi_sign">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_taxi_sign.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.82 1.00 0.98 1</ambient>
+            <diffuse>0.85 1.00 0.98 1</diffuse>
+            <emissive>0.30 0.88 0.85 1</emissive>
           </material>
         </visual>
         <visual name="apriltag_card">
-          <pose>0.62 0 1.34 0 0 0</pose>
+          <pose>0.62 0 1.51 0 0 0</pose>
           <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
           <material>
             <ambient>1 1 1 1</ambient>
@@ -567,29 +987,71 @@
       <pose>27.10 7.50 0 0 0 0</pose>
       <link name="body">
         <collision name="col_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry><box><size>4.30 1.77 1.58</size></box></geometry>
         </collision>
-        <visual name="vis_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        <visual name="xanhsm_body">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_body.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.12 0.22 0.42 1</ambient>
-            <diffuse>0.12 0.22 0.42 1</diffuse>
-            <specular>0.35 0.35 0.35 1</specular>
+            <ambient>0.00 0.74 0.77 1</ambient>
+            <diffuse>0.00 0.76 0.79 1</diffuse>
+            <specular>0.45 0.55 0.55 1</specular>
+            <pbr><metal><roughness>0.28</roughness><metalness>0.35</metalness></metal></pbr>
           </material>
         </visual>
-        <visual name="vis_cabin">
-          <pose>-0.20 0 1.12 0 0 0</pose>
-          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+        <visual name="xanhsm_glass">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_glass.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.12 0.14 0.18 1</ambient>
-            <diffuse>0.16 0.19 0.24 1</diffuse>
-            <specular>0.5 0.5 0.5 1</specular>
+            <ambient>0.08 0.11 0.16 1</ambient>
+            <diffuse>0.10 0.14 0.20 1</diffuse>
+            <specular>0.75 0.78 0.82 1</specular>
+            <pbr><metal><roughness>0.08</roughness><metalness>0.20</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_trim_tires">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_trim_tires.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.12 0.13 0.15 1</ambient>
+            <diffuse>0.15 0.16 0.18 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <pbr><metal><roughness>0.85</roughness><metalness>0.05</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_rims">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_rims.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.72 0.75 0.79 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.85 0.85 0.85 1</specular>
+            <pbr><metal><roughness>0.22</roughness><metalness>0.85</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_front">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_front.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.95 0.99 1.0 1</ambient>
+            <diffuse>0.95 0.99 1.0 1</diffuse>
+            <emissive>0.85 0.95 1.0 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_rear">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_rear.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.85 0.10 0.12 1</ambient>
+            <diffuse>0.90 0.12 0.14 1</diffuse>
+            <emissive>0.75 0.08 0.10 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_taxi_sign">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_taxi_sign.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.82 1.00 0.98 1</ambient>
+            <diffuse>0.85 1.00 0.98 1</diffuse>
+            <emissive>0.30 0.88 0.85 1</emissive>
           </material>
         </visual>
         <visual name="apriltag_card">
-          <pose>0.62 0 1.34 0 0 0</pose>
+          <pose>0.62 0 1.51 0 0 0</pose>
           <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
           <material>
             <ambient>1 1 1 1</ambient>
@@ -611,29 +1073,71 @@
       <pose>32.20 7.50 0 0 0 0</pose>
       <link name="body">
         <collision name="col_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry><box><size>4.30 1.77 1.58</size></box></geometry>
         </collision>
-        <visual name="vis_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        <visual name="xanhsm_body">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_body.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.68 0.14 0.16 1</ambient>
-            <diffuse>0.68 0.14 0.16 1</diffuse>
-            <specular>0.35 0.35 0.35 1</specular>
+            <ambient>0.00 0.74 0.77 1</ambient>
+            <diffuse>0.00 0.76 0.79 1</diffuse>
+            <specular>0.45 0.55 0.55 1</specular>
+            <pbr><metal><roughness>0.28</roughness><metalness>0.35</metalness></metal></pbr>
           </material>
         </visual>
-        <visual name="vis_cabin">
-          <pose>-0.20 0 1.12 0 0 0</pose>
-          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+        <visual name="xanhsm_glass">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_glass.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.12 0.14 0.18 1</ambient>
-            <diffuse>0.16 0.19 0.24 1</diffuse>
-            <specular>0.5 0.5 0.5 1</specular>
+            <ambient>0.08 0.11 0.16 1</ambient>
+            <diffuse>0.10 0.14 0.20 1</diffuse>
+            <specular>0.75 0.78 0.82 1</specular>
+            <pbr><metal><roughness>0.08</roughness><metalness>0.20</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_trim_tires">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_trim_tires.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.12 0.13 0.15 1</ambient>
+            <diffuse>0.15 0.16 0.18 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <pbr><metal><roughness>0.85</roughness><metalness>0.05</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_rims">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_rims.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.72 0.75 0.79 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.85 0.85 0.85 1</specular>
+            <pbr><metal><roughness>0.22</roughness><metalness>0.85</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_front">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_front.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.95 0.99 1.0 1</ambient>
+            <diffuse>0.95 0.99 1.0 1</diffuse>
+            <emissive>0.85 0.95 1.0 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_rear">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_rear.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.85 0.10 0.12 1</ambient>
+            <diffuse>0.90 0.12 0.14 1</diffuse>
+            <emissive>0.75 0.08 0.10 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_taxi_sign">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_taxi_sign.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.82 1.00 0.98 1</ambient>
+            <diffuse>0.85 1.00 0.98 1</diffuse>
+            <emissive>0.30 0.88 0.85 1</emissive>
           </material>
         </visual>
         <visual name="apriltag_card">
-          <pose>0.62 0 1.34 0 0 0</pose>
+          <pose>0.62 0 1.51 0 0 0</pose>
           <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
           <material>
             <ambient>1 1 1 1</ambient>
@@ -655,29 +1159,71 @@
       <pose>4.00 17.00 0 0 0 0</pose>
       <link name="body">
         <collision name="col_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry><box><size>4.30 1.77 1.58</size></box></geometry>
         </collision>
-        <visual name="vis_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        <visual name="xanhsm_body">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_body.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.92 0.93 0.95 1</ambient>
-            <diffuse>0.92 0.93 0.95 1</diffuse>
-            <specular>0.35 0.35 0.35 1</specular>
+            <ambient>0.00 0.74 0.77 1</ambient>
+            <diffuse>0.00 0.76 0.79 1</diffuse>
+            <specular>0.45 0.55 0.55 1</specular>
+            <pbr><metal><roughness>0.28</roughness><metalness>0.35</metalness></metal></pbr>
           </material>
         </visual>
-        <visual name="vis_cabin">
-          <pose>-0.20 0 1.12 0 0 0</pose>
-          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+        <visual name="xanhsm_glass">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_glass.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.12 0.14 0.18 1</ambient>
-            <diffuse>0.16 0.19 0.24 1</diffuse>
-            <specular>0.5 0.5 0.5 1</specular>
+            <ambient>0.08 0.11 0.16 1</ambient>
+            <diffuse>0.10 0.14 0.20 1</diffuse>
+            <specular>0.75 0.78 0.82 1</specular>
+            <pbr><metal><roughness>0.08</roughness><metalness>0.20</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_trim_tires">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_trim_tires.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.12 0.13 0.15 1</ambient>
+            <diffuse>0.15 0.16 0.18 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <pbr><metal><roughness>0.85</roughness><metalness>0.05</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_rims">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_rims.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.72 0.75 0.79 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.85 0.85 0.85 1</specular>
+            <pbr><metal><roughness>0.22</roughness><metalness>0.85</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_front">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_front.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.95 0.99 1.0 1</ambient>
+            <diffuse>0.95 0.99 1.0 1</diffuse>
+            <emissive>0.85 0.95 1.0 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_rear">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_rear.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.85 0.10 0.12 1</ambient>
+            <diffuse>0.90 0.12 0.14 1</diffuse>
+            <emissive>0.75 0.08 0.10 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_taxi_sign">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_taxi_sign.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.82 1.00 0.98 1</ambient>
+            <diffuse>0.85 1.00 0.98 1</diffuse>
+            <emissive>0.30 0.88 0.85 1</emissive>
           </material>
         </visual>
         <visual name="apriltag_card">
-          <pose>0.62 0 1.34 0 0 0</pose>
+          <pose>0.62 0 1.51 0 0 0</pose>
           <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
           <material>
             <ambient>1 1 1 1</ambient>
@@ -699,29 +1245,71 @@
       <pose>9.10 17.00 0 0 0 0</pose>
       <link name="body">
         <collision name="col_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry><box><size>4.30 1.77 1.58</size></box></geometry>
         </collision>
-        <visual name="vis_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        <visual name="xanhsm_body">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_body.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.72 0.75 0.78 1</ambient>
-            <diffuse>0.72 0.75 0.78 1</diffuse>
-            <specular>0.35 0.35 0.35 1</specular>
+            <ambient>0.00 0.74 0.77 1</ambient>
+            <diffuse>0.00 0.76 0.79 1</diffuse>
+            <specular>0.45 0.55 0.55 1</specular>
+            <pbr><metal><roughness>0.28</roughness><metalness>0.35</metalness></metal></pbr>
           </material>
         </visual>
-        <visual name="vis_cabin">
-          <pose>-0.20 0 1.12 0 0 0</pose>
-          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+        <visual name="xanhsm_glass">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_glass.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.12 0.14 0.18 1</ambient>
-            <diffuse>0.16 0.19 0.24 1</diffuse>
-            <specular>0.5 0.5 0.5 1</specular>
+            <ambient>0.08 0.11 0.16 1</ambient>
+            <diffuse>0.10 0.14 0.20 1</diffuse>
+            <specular>0.75 0.78 0.82 1</specular>
+            <pbr><metal><roughness>0.08</roughness><metalness>0.20</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_trim_tires">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_trim_tires.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.12 0.13 0.15 1</ambient>
+            <diffuse>0.15 0.16 0.18 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <pbr><metal><roughness>0.85</roughness><metalness>0.05</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_rims">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_rims.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.72 0.75 0.79 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.85 0.85 0.85 1</specular>
+            <pbr><metal><roughness>0.22</roughness><metalness>0.85</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_front">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_front.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.95 0.99 1.0 1</ambient>
+            <diffuse>0.95 0.99 1.0 1</diffuse>
+            <emissive>0.85 0.95 1.0 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_rear">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_rear.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.85 0.10 0.12 1</ambient>
+            <diffuse>0.90 0.12 0.14 1</diffuse>
+            <emissive>0.75 0.08 0.10 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_taxi_sign">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_taxi_sign.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.82 1.00 0.98 1</ambient>
+            <diffuse>0.85 1.00 0.98 1</diffuse>
+            <emissive>0.30 0.88 0.85 1</emissive>
           </material>
         </visual>
         <visual name="apriltag_card">
-          <pose>0.62 0 1.34 0 0 0</pose>
+          <pose>0.62 0 1.51 0 0 0</pose>
           <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
           <material>
             <ambient>1 1 1 1</ambient>
@@ -743,29 +1331,71 @@
       <pose>14.20 17.00 0 0 0 0</pose>
       <link name="body">
         <collision name="col_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry><box><size>4.30 1.77 1.58</size></box></geometry>
         </collision>
-        <visual name="vis_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        <visual name="xanhsm_body">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_body.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.26 0.28 0.31 1</ambient>
-            <diffuse>0.26 0.28 0.31 1</diffuse>
-            <specular>0.35 0.35 0.35 1</specular>
+            <ambient>0.00 0.74 0.77 1</ambient>
+            <diffuse>0.00 0.76 0.79 1</diffuse>
+            <specular>0.45 0.55 0.55 1</specular>
+            <pbr><metal><roughness>0.28</roughness><metalness>0.35</metalness></metal></pbr>
           </material>
         </visual>
-        <visual name="vis_cabin">
-          <pose>-0.20 0 1.12 0 0 0</pose>
-          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+        <visual name="xanhsm_glass">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_glass.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.12 0.14 0.18 1</ambient>
-            <diffuse>0.16 0.19 0.24 1</diffuse>
-            <specular>0.5 0.5 0.5 1</specular>
+            <ambient>0.08 0.11 0.16 1</ambient>
+            <diffuse>0.10 0.14 0.20 1</diffuse>
+            <specular>0.75 0.78 0.82 1</specular>
+            <pbr><metal><roughness>0.08</roughness><metalness>0.20</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_trim_tires">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_trim_tires.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.12 0.13 0.15 1</ambient>
+            <diffuse>0.15 0.16 0.18 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <pbr><metal><roughness>0.85</roughness><metalness>0.05</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_rims">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_rims.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.72 0.75 0.79 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.85 0.85 0.85 1</specular>
+            <pbr><metal><roughness>0.22</roughness><metalness>0.85</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_front">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_front.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.95 0.99 1.0 1</ambient>
+            <diffuse>0.95 0.99 1.0 1</diffuse>
+            <emissive>0.85 0.95 1.0 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_rear">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_rear.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.85 0.10 0.12 1</ambient>
+            <diffuse>0.90 0.12 0.14 1</diffuse>
+            <emissive>0.75 0.08 0.10 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_taxi_sign">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_taxi_sign.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.82 1.00 0.98 1</ambient>
+            <diffuse>0.85 1.00 0.98 1</diffuse>
+            <emissive>0.30 0.88 0.85 1</emissive>
           </material>
         </visual>
         <visual name="apriltag_card">
-          <pose>0.62 0 1.34 0 0 0</pose>
+          <pose>0.62 0 1.51 0 0 0</pose>
           <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
           <material>
             <ambient>1 1 1 1</ambient>
@@ -787,29 +1417,71 @@
       <pose>4.00 19.50 0 0 0 0</pose>
       <link name="body">
         <collision name="col_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry><box><size>4.30 1.77 1.58</size></box></geometry>
         </collision>
-        <visual name="vis_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        <visual name="xanhsm_body">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_body.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.10 0.11 0.13 1</ambient>
-            <diffuse>0.10 0.11 0.13 1</diffuse>
-            <specular>0.35 0.35 0.35 1</specular>
+            <ambient>0.00 0.74 0.77 1</ambient>
+            <diffuse>0.00 0.76 0.79 1</diffuse>
+            <specular>0.45 0.55 0.55 1</specular>
+            <pbr><metal><roughness>0.28</roughness><metalness>0.35</metalness></metal></pbr>
           </material>
         </visual>
-        <visual name="vis_cabin">
-          <pose>-0.20 0 1.12 0 0 0</pose>
-          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+        <visual name="xanhsm_glass">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_glass.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.12 0.14 0.18 1</ambient>
-            <diffuse>0.16 0.19 0.24 1</diffuse>
-            <specular>0.5 0.5 0.5 1</specular>
+            <ambient>0.08 0.11 0.16 1</ambient>
+            <diffuse>0.10 0.14 0.20 1</diffuse>
+            <specular>0.75 0.78 0.82 1</specular>
+            <pbr><metal><roughness>0.08</roughness><metalness>0.20</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_trim_tires">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_trim_tires.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.12 0.13 0.15 1</ambient>
+            <diffuse>0.15 0.16 0.18 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <pbr><metal><roughness>0.85</roughness><metalness>0.05</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_rims">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_rims.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.72 0.75 0.79 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.85 0.85 0.85 1</specular>
+            <pbr><metal><roughness>0.22</roughness><metalness>0.85</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_front">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_front.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.95 0.99 1.0 1</ambient>
+            <diffuse>0.95 0.99 1.0 1</diffuse>
+            <emissive>0.85 0.95 1.0 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_rear">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_rear.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.85 0.10 0.12 1</ambient>
+            <diffuse>0.90 0.12 0.14 1</diffuse>
+            <emissive>0.75 0.08 0.10 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_taxi_sign">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_taxi_sign.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.82 1.00 0.98 1</ambient>
+            <diffuse>0.85 1.00 0.98 1</diffuse>
+            <emissive>0.30 0.88 0.85 1</emissive>
           </material>
         </visual>
         <visual name="apriltag_card">
-          <pose>0.62 0 1.34 0 0 0</pose>
+          <pose>0.62 0 1.51 0 0 0</pose>
           <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
           <material>
             <ambient>1 1 1 1</ambient>
@@ -831,29 +1503,71 @@
       <pose>9.10 19.50 0 0 0 0</pose>
       <link name="body">
         <collision name="col_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry><box><size>4.30 1.77 1.58</size></box></geometry>
         </collision>
-        <visual name="vis_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        <visual name="xanhsm_body">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_body.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.12 0.22 0.42 1</ambient>
-            <diffuse>0.12 0.22 0.42 1</diffuse>
-            <specular>0.35 0.35 0.35 1</specular>
+            <ambient>0.00 0.74 0.77 1</ambient>
+            <diffuse>0.00 0.76 0.79 1</diffuse>
+            <specular>0.45 0.55 0.55 1</specular>
+            <pbr><metal><roughness>0.28</roughness><metalness>0.35</metalness></metal></pbr>
           </material>
         </visual>
-        <visual name="vis_cabin">
-          <pose>-0.20 0 1.12 0 0 0</pose>
-          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+        <visual name="xanhsm_glass">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_glass.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.12 0.14 0.18 1</ambient>
-            <diffuse>0.16 0.19 0.24 1</diffuse>
-            <specular>0.5 0.5 0.5 1</specular>
+            <ambient>0.08 0.11 0.16 1</ambient>
+            <diffuse>0.10 0.14 0.20 1</diffuse>
+            <specular>0.75 0.78 0.82 1</specular>
+            <pbr><metal><roughness>0.08</roughness><metalness>0.20</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_trim_tires">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_trim_tires.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.12 0.13 0.15 1</ambient>
+            <diffuse>0.15 0.16 0.18 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <pbr><metal><roughness>0.85</roughness><metalness>0.05</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_rims">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_rims.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.72 0.75 0.79 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.85 0.85 0.85 1</specular>
+            <pbr><metal><roughness>0.22</roughness><metalness>0.85</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_front">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_front.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.95 0.99 1.0 1</ambient>
+            <diffuse>0.95 0.99 1.0 1</diffuse>
+            <emissive>0.85 0.95 1.0 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_rear">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_rear.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.85 0.10 0.12 1</ambient>
+            <diffuse>0.90 0.12 0.14 1</diffuse>
+            <emissive>0.75 0.08 0.10 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_taxi_sign">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_taxi_sign.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.82 1.00 0.98 1</ambient>
+            <diffuse>0.85 1.00 0.98 1</diffuse>
+            <emissive>0.30 0.88 0.85 1</emissive>
           </material>
         </visual>
         <visual name="apriltag_card">
-          <pose>0.62 0 1.34 0 0 0</pose>
+          <pose>0.62 0 1.51 0 0 0</pose>
           <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
           <material>
             <ambient>1 1 1 1</ambient>
@@ -875,29 +1589,71 @@
       <pose>14.20 19.50 0 0 0 0</pose>
       <link name="body">
         <collision name="col_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry><box><size>4.30 1.77 1.58</size></box></geometry>
         </collision>
-        <visual name="vis_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        <visual name="xanhsm_body">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_body.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.68 0.14 0.16 1</ambient>
-            <diffuse>0.68 0.14 0.16 1</diffuse>
-            <specular>0.35 0.35 0.35 1</specular>
+            <ambient>0.00 0.74 0.77 1</ambient>
+            <diffuse>0.00 0.76 0.79 1</diffuse>
+            <specular>0.45 0.55 0.55 1</specular>
+            <pbr><metal><roughness>0.28</roughness><metalness>0.35</metalness></metal></pbr>
           </material>
         </visual>
-        <visual name="vis_cabin">
-          <pose>-0.20 0 1.12 0 0 0</pose>
-          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+        <visual name="xanhsm_glass">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_glass.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.12 0.14 0.18 1</ambient>
-            <diffuse>0.16 0.19 0.24 1</diffuse>
-            <specular>0.5 0.5 0.5 1</specular>
+            <ambient>0.08 0.11 0.16 1</ambient>
+            <diffuse>0.10 0.14 0.20 1</diffuse>
+            <specular>0.75 0.78 0.82 1</specular>
+            <pbr><metal><roughness>0.08</roughness><metalness>0.20</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_trim_tires">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_trim_tires.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.12 0.13 0.15 1</ambient>
+            <diffuse>0.15 0.16 0.18 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <pbr><metal><roughness>0.85</roughness><metalness>0.05</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_rims">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_rims.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.72 0.75 0.79 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.85 0.85 0.85 1</specular>
+            <pbr><metal><roughness>0.22</roughness><metalness>0.85</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_front">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_front.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.95 0.99 1.0 1</ambient>
+            <diffuse>0.95 0.99 1.0 1</diffuse>
+            <emissive>0.85 0.95 1.0 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_rear">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_rear.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.85 0.10 0.12 1</ambient>
+            <diffuse>0.90 0.12 0.14 1</diffuse>
+            <emissive>0.75 0.08 0.10 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_taxi_sign">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_taxi_sign.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.82 1.00 0.98 1</ambient>
+            <diffuse>0.85 1.00 0.98 1</diffuse>
+            <emissive>0.30 0.88 0.85 1</emissive>
           </material>
         </visual>
         <visual name="apriltag_card">
-          <pose>0.62 0 1.34 0 0 0</pose>
+          <pose>0.62 0 1.51 0 0 0</pose>
           <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
           <material>
             <ambient>1 1 1 1</ambient>
@@ -919,29 +1675,71 @@
       <pose>22.00 17.00 0 0 0 0</pose>
       <link name="body">
         <collision name="col_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry><box><size>4.30 1.77 1.58</size></box></geometry>
         </collision>
-        <visual name="vis_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        <visual name="xanhsm_body">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_body.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.92 0.93 0.95 1</ambient>
-            <diffuse>0.92 0.93 0.95 1</diffuse>
-            <specular>0.35 0.35 0.35 1</specular>
+            <ambient>0.00 0.74 0.77 1</ambient>
+            <diffuse>0.00 0.76 0.79 1</diffuse>
+            <specular>0.45 0.55 0.55 1</specular>
+            <pbr><metal><roughness>0.28</roughness><metalness>0.35</metalness></metal></pbr>
           </material>
         </visual>
-        <visual name="vis_cabin">
-          <pose>-0.20 0 1.12 0 0 0</pose>
-          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+        <visual name="xanhsm_glass">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_glass.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.12 0.14 0.18 1</ambient>
-            <diffuse>0.16 0.19 0.24 1</diffuse>
-            <specular>0.5 0.5 0.5 1</specular>
+            <ambient>0.08 0.11 0.16 1</ambient>
+            <diffuse>0.10 0.14 0.20 1</diffuse>
+            <specular>0.75 0.78 0.82 1</specular>
+            <pbr><metal><roughness>0.08</roughness><metalness>0.20</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_trim_tires">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_trim_tires.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.12 0.13 0.15 1</ambient>
+            <diffuse>0.15 0.16 0.18 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <pbr><metal><roughness>0.85</roughness><metalness>0.05</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_rims">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_rims.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.72 0.75 0.79 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.85 0.85 0.85 1</specular>
+            <pbr><metal><roughness>0.22</roughness><metalness>0.85</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_front">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_front.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.95 0.99 1.0 1</ambient>
+            <diffuse>0.95 0.99 1.0 1</diffuse>
+            <emissive>0.85 0.95 1.0 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_rear">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_rear.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.85 0.10 0.12 1</ambient>
+            <diffuse>0.90 0.12 0.14 1</diffuse>
+            <emissive>0.75 0.08 0.10 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_taxi_sign">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_taxi_sign.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.82 1.00 0.98 1</ambient>
+            <diffuse>0.85 1.00 0.98 1</diffuse>
+            <emissive>0.30 0.88 0.85 1</emissive>
           </material>
         </visual>
         <visual name="apriltag_card">
-          <pose>0.62 0 1.34 0 0 0</pose>
+          <pose>0.62 0 1.51 0 0 0</pose>
           <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
           <material>
             <ambient>1 1 1 1</ambient>
@@ -963,29 +1761,71 @@
       <pose>27.10 17.00 0 0 0 0</pose>
       <link name="body">
         <collision name="col_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry><box><size>4.30 1.77 1.58</size></box></geometry>
         </collision>
-        <visual name="vis_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        <visual name="xanhsm_body">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_body.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.72 0.75 0.78 1</ambient>
-            <diffuse>0.72 0.75 0.78 1</diffuse>
-            <specular>0.35 0.35 0.35 1</specular>
+            <ambient>0.00 0.74 0.77 1</ambient>
+            <diffuse>0.00 0.76 0.79 1</diffuse>
+            <specular>0.45 0.55 0.55 1</specular>
+            <pbr><metal><roughness>0.28</roughness><metalness>0.35</metalness></metal></pbr>
           </material>
         </visual>
-        <visual name="vis_cabin">
-          <pose>-0.20 0 1.12 0 0 0</pose>
-          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+        <visual name="xanhsm_glass">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_glass.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.12 0.14 0.18 1</ambient>
-            <diffuse>0.16 0.19 0.24 1</diffuse>
-            <specular>0.5 0.5 0.5 1</specular>
+            <ambient>0.08 0.11 0.16 1</ambient>
+            <diffuse>0.10 0.14 0.20 1</diffuse>
+            <specular>0.75 0.78 0.82 1</specular>
+            <pbr><metal><roughness>0.08</roughness><metalness>0.20</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_trim_tires">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_trim_tires.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.12 0.13 0.15 1</ambient>
+            <diffuse>0.15 0.16 0.18 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <pbr><metal><roughness>0.85</roughness><metalness>0.05</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_rims">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_rims.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.72 0.75 0.79 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.85 0.85 0.85 1</specular>
+            <pbr><metal><roughness>0.22</roughness><metalness>0.85</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_front">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_front.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.95 0.99 1.0 1</ambient>
+            <diffuse>0.95 0.99 1.0 1</diffuse>
+            <emissive>0.85 0.95 1.0 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_rear">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_rear.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.85 0.10 0.12 1</ambient>
+            <diffuse>0.90 0.12 0.14 1</diffuse>
+            <emissive>0.75 0.08 0.10 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_taxi_sign">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_taxi_sign.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.82 1.00 0.98 1</ambient>
+            <diffuse>0.85 1.00 0.98 1</diffuse>
+            <emissive>0.30 0.88 0.85 1</emissive>
           </material>
         </visual>
         <visual name="apriltag_card">
-          <pose>0.62 0 1.34 0 0 0</pose>
+          <pose>0.62 0 1.51 0 0 0</pose>
           <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
           <material>
             <ambient>1 1 1 1</ambient>
@@ -1007,29 +1847,71 @@
       <pose>32.20 17.00 0 0 0 0</pose>
       <link name="body">
         <collision name="col_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry><box><size>4.30 1.77 1.58</size></box></geometry>
         </collision>
-        <visual name="vis_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        <visual name="xanhsm_body">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_body.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.26 0.28 0.31 1</ambient>
-            <diffuse>0.26 0.28 0.31 1</diffuse>
-            <specular>0.35 0.35 0.35 1</specular>
+            <ambient>0.00 0.74 0.77 1</ambient>
+            <diffuse>0.00 0.76 0.79 1</diffuse>
+            <specular>0.45 0.55 0.55 1</specular>
+            <pbr><metal><roughness>0.28</roughness><metalness>0.35</metalness></metal></pbr>
           </material>
         </visual>
-        <visual name="vis_cabin">
-          <pose>-0.20 0 1.12 0 0 0</pose>
-          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+        <visual name="xanhsm_glass">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_glass.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.12 0.14 0.18 1</ambient>
-            <diffuse>0.16 0.19 0.24 1</diffuse>
-            <specular>0.5 0.5 0.5 1</specular>
+            <ambient>0.08 0.11 0.16 1</ambient>
+            <diffuse>0.10 0.14 0.20 1</diffuse>
+            <specular>0.75 0.78 0.82 1</specular>
+            <pbr><metal><roughness>0.08</roughness><metalness>0.20</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_trim_tires">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_trim_tires.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.12 0.13 0.15 1</ambient>
+            <diffuse>0.15 0.16 0.18 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <pbr><metal><roughness>0.85</roughness><metalness>0.05</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_rims">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_rims.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.72 0.75 0.79 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.85 0.85 0.85 1</specular>
+            <pbr><metal><roughness>0.22</roughness><metalness>0.85</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_front">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_front.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.95 0.99 1.0 1</ambient>
+            <diffuse>0.95 0.99 1.0 1</diffuse>
+            <emissive>0.85 0.95 1.0 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_rear">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_rear.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.85 0.10 0.12 1</ambient>
+            <diffuse>0.90 0.12 0.14 1</diffuse>
+            <emissive>0.75 0.08 0.10 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_taxi_sign">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_taxi_sign.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.82 1.00 0.98 1</ambient>
+            <diffuse>0.85 1.00 0.98 1</diffuse>
+            <emissive>0.30 0.88 0.85 1</emissive>
           </material>
         </visual>
         <visual name="apriltag_card">
-          <pose>0.62 0 1.34 0 0 0</pose>
+          <pose>0.62 0 1.51 0 0 0</pose>
           <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
           <material>
             <ambient>1 1 1 1</ambient>
@@ -1051,29 +1933,71 @@
       <pose>22.00 19.50 0 0 0 0</pose>
       <link name="body">
         <collision name="col_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry><box><size>4.30 1.77 1.58</size></box></geometry>
         </collision>
-        <visual name="vis_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        <visual name="xanhsm_body">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_body.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.10 0.11 0.13 1</ambient>
-            <diffuse>0.10 0.11 0.13 1</diffuse>
-            <specular>0.35 0.35 0.35 1</specular>
+            <ambient>0.00 0.74 0.77 1</ambient>
+            <diffuse>0.00 0.76 0.79 1</diffuse>
+            <specular>0.45 0.55 0.55 1</specular>
+            <pbr><metal><roughness>0.28</roughness><metalness>0.35</metalness></metal></pbr>
           </material>
         </visual>
-        <visual name="vis_cabin">
-          <pose>-0.20 0 1.12 0 0 0</pose>
-          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+        <visual name="xanhsm_glass">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_glass.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.12 0.14 0.18 1</ambient>
-            <diffuse>0.16 0.19 0.24 1</diffuse>
-            <specular>0.5 0.5 0.5 1</specular>
+            <ambient>0.08 0.11 0.16 1</ambient>
+            <diffuse>0.10 0.14 0.20 1</diffuse>
+            <specular>0.75 0.78 0.82 1</specular>
+            <pbr><metal><roughness>0.08</roughness><metalness>0.20</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_trim_tires">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_trim_tires.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.12 0.13 0.15 1</ambient>
+            <diffuse>0.15 0.16 0.18 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <pbr><metal><roughness>0.85</roughness><metalness>0.05</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_rims">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_rims.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.72 0.75 0.79 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.85 0.85 0.85 1</specular>
+            <pbr><metal><roughness>0.22</roughness><metalness>0.85</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_front">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_front.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.95 0.99 1.0 1</ambient>
+            <diffuse>0.95 0.99 1.0 1</diffuse>
+            <emissive>0.85 0.95 1.0 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_rear">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_rear.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.85 0.10 0.12 1</ambient>
+            <diffuse>0.90 0.12 0.14 1</diffuse>
+            <emissive>0.75 0.08 0.10 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_taxi_sign">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_taxi_sign.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.82 1.00 0.98 1</ambient>
+            <diffuse>0.85 1.00 0.98 1</diffuse>
+            <emissive>0.30 0.88 0.85 1</emissive>
           </material>
         </visual>
         <visual name="apriltag_card">
-          <pose>0.62 0 1.34 0 0 0</pose>
+          <pose>0.62 0 1.51 0 0 0</pose>
           <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
           <material>
             <ambient>1 1 1 1</ambient>
@@ -1095,29 +2019,71 @@
       <pose>27.10 19.50 0 0 0 0</pose>
       <link name="body">
         <collision name="col_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry><box><size>4.30 1.77 1.58</size></box></geometry>
         </collision>
-        <visual name="vis_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        <visual name="xanhsm_body">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_body.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.12 0.22 0.42 1</ambient>
-            <diffuse>0.12 0.22 0.42 1</diffuse>
-            <specular>0.35 0.35 0.35 1</specular>
+            <ambient>0.00 0.74 0.77 1</ambient>
+            <diffuse>0.00 0.76 0.79 1</diffuse>
+            <specular>0.45 0.55 0.55 1</specular>
+            <pbr><metal><roughness>0.28</roughness><metalness>0.35</metalness></metal></pbr>
           </material>
         </visual>
-        <visual name="vis_cabin">
-          <pose>-0.20 0 1.12 0 0 0</pose>
-          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+        <visual name="xanhsm_glass">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_glass.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.12 0.14 0.18 1</ambient>
-            <diffuse>0.16 0.19 0.24 1</diffuse>
-            <specular>0.5 0.5 0.5 1</specular>
+            <ambient>0.08 0.11 0.16 1</ambient>
+            <diffuse>0.10 0.14 0.20 1</diffuse>
+            <specular>0.75 0.78 0.82 1</specular>
+            <pbr><metal><roughness>0.08</roughness><metalness>0.20</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_trim_tires">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_trim_tires.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.12 0.13 0.15 1</ambient>
+            <diffuse>0.15 0.16 0.18 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <pbr><metal><roughness>0.85</roughness><metalness>0.05</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_rims">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_rims.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.72 0.75 0.79 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.85 0.85 0.85 1</specular>
+            <pbr><metal><roughness>0.22</roughness><metalness>0.85</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_front">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_front.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.95 0.99 1.0 1</ambient>
+            <diffuse>0.95 0.99 1.0 1</diffuse>
+            <emissive>0.85 0.95 1.0 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_rear">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_rear.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.85 0.10 0.12 1</ambient>
+            <diffuse>0.90 0.12 0.14 1</diffuse>
+            <emissive>0.75 0.08 0.10 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_taxi_sign">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_taxi_sign.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.82 1.00 0.98 1</ambient>
+            <diffuse>0.85 1.00 0.98 1</diffuse>
+            <emissive>0.30 0.88 0.85 1</emissive>
           </material>
         </visual>
         <visual name="apriltag_card">
-          <pose>0.62 0 1.34 0 0 0</pose>
+          <pose>0.62 0 1.51 0 0 0</pose>
           <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
           <material>
             <ambient>1 1 1 1</ambient>
@@ -1139,29 +2105,71 @@
       <pose>32.20 19.50 0 0 0 0</pose>
       <link name="body">
         <collision name="col_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+          <pose>0 0 0.79 0 0 0</pose>
+          <geometry><box><size>4.30 1.77 1.58</size></box></geometry>
         </collision>
-        <visual name="vis_chassis">
-          <pose>0 0 0.55 0 0 0</pose>
-          <geometry><box><size>4.50 1.85 0.78</size></box></geometry>
+        <visual name="xanhsm_body">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_body.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.68 0.14 0.16 1</ambient>
-            <diffuse>0.68 0.14 0.16 1</diffuse>
-            <specular>0.35 0.35 0.35 1</specular>
+            <ambient>0.00 0.74 0.77 1</ambient>
+            <diffuse>0.00 0.76 0.79 1</diffuse>
+            <specular>0.45 0.55 0.55 1</specular>
+            <pbr><metal><roughness>0.28</roughness><metalness>0.35</metalness></metal></pbr>
           </material>
         </visual>
-        <visual name="vis_cabin">
-          <pose>-0.20 0 1.12 0 0 0</pose>
-          <geometry><box><size>2.25 1.56 0.44</size></box></geometry>
+        <visual name="xanhsm_glass">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_glass.obj</uri></mesh></geometry>
           <material>
-            <ambient>0.12 0.14 0.18 1</ambient>
-            <diffuse>0.16 0.19 0.24 1</diffuse>
-            <specular>0.5 0.5 0.5 1</specular>
+            <ambient>0.08 0.11 0.16 1</ambient>
+            <diffuse>0.10 0.14 0.20 1</diffuse>
+            <specular>0.75 0.78 0.82 1</specular>
+            <pbr><metal><roughness>0.08</roughness><metalness>0.20</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_trim_tires">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_trim_tires.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.12 0.13 0.15 1</ambient>
+            <diffuse>0.15 0.16 0.18 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
+            <pbr><metal><roughness>0.85</roughness><metalness>0.05</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_rims">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_rims.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.72 0.75 0.79 1</ambient>
+            <diffuse>0.78 0.81 0.85 1</diffuse>
+            <specular>0.85 0.85 0.85 1</specular>
+            <pbr><metal><roughness>0.22</roughness><metalness>0.85</metalness></metal></pbr>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_front">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_front.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.95 0.99 1.0 1</ambient>
+            <diffuse>0.95 0.99 1.0 1</diffuse>
+            <emissive>0.85 0.95 1.0 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_lights_rear">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_lights_rear.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.85 0.10 0.12 1</ambient>
+            <diffuse>0.90 0.12 0.14 1</diffuse>
+            <emissive>0.75 0.08 0.10 1</emissive>
+          </material>
+        </visual>
+        <visual name="xanhsm_taxi_sign">
+          <geometry><mesh><uri>models/xanhsm_vfe34/meshes/xanhsm_taxi_sign.obj</uri></mesh></geometry>
+          <material>
+            <ambient>0.82 1.00 0.98 1</ambient>
+            <diffuse>0.85 1.00 0.98 1</diffuse>
+            <emissive>0.30 0.88 0.85 1</emissive>
           </material>
         </visual>
         <visual name="apriltag_card">
-          <pose>0.62 0 1.34 0 0 0</pose>
+          <pose>0.62 0 1.51 0 0 0</pose>
           <geometry><box><size>0.48 0.48 0.01</size></box></geometry>
           <material>
             <ambient>1 1 1 1</ambient>

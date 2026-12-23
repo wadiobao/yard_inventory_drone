@@ -179,6 +179,17 @@ class TestSdfParser(unittest.TestCase):
                 msg=f'Texture {tex_file} failed to decode as TAG:{idx}',
             )
 
+    def test_all_sdf_referenced_3d_meshes_exist_and_have_geometry(self) -> None:
+        root = ET.parse(SDF_PATH).getroot()
+        mesh_uris = sorted({elem.text.strip() for elem in root.findall('.//mesh/uri') if elem.text})
+        self.assertEqual(len(mesh_uris), 7)
+        for rel_uri in mesh_uris:
+            mesh_file = SDF_PATH.parent / rel_uri
+            self.assertTrue(mesh_file.is_file(), msg=f'Missing 3D mesh file: {mesh_file}')
+            content = mesh_file.read_text(encoding='utf-8')
+            self.assertIn('\nv ', content)
+            self.assertIn('\nf ', content)
+
 
 if __name__ == '__main__':
     unittest.main()
