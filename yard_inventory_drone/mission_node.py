@@ -336,15 +336,16 @@ class YardMissionNode(Node):
                     return
 
                 if active_speed is None or abs(item.speed_mps - active_speed) > 0.05:
-                    try:
-                        await drone.action.set_maximum_speed(item.speed_mps)
-                        active_speed = item.speed_mps
-                    except ActionError as err:
-                        self.get_logger().warning(
-                            f'PX4 rejected set_maximum_speed({item.speed_mps:.1f}): '
-                            f'{err._result.result}; continuing with PX4 default cruise speed.'
-                        )
-                        active_speed = item.speed_mps
+                    speed_setter = getattr(drone.action, 'set_current_speed', None)
+                    if speed_setter is not None:
+                        try:
+                            await speed_setter(item.speed_mps)
+                        except ActionError as err:
+                            self.get_logger().warning(
+                                f'PX4 rejected set_current_speed({item.speed_mps:.1f}): '
+                                f'{err._result.result}; continuing with PX4 default cruise speed.'
+                            )
+                    active_speed = item.speed_mps
 
                 self._publish_status(
                     f'Flying to {item.wp_id} ({idx}/{len(items)}): '
