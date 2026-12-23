@@ -31,7 +31,22 @@ python -m yard_inventory_drone.core.local_simulator `
 
 ## 2. Cài đặt & chạy trên Leet Robotics Workspaces (ROS 2 Jazzy + PX4 + Gazebo Harmonic)
 
-### Bước 2.1: Clone nhánh `v0`, cài phụ thuộc và build
+### Bước 2.1: Cài đặt tự động bằng 1 lệnh (khuyên dùng)
+Mở terminal trên **Leet Robotics Workspaces** và chạy đúng 1 dòng sau:
+```bash
+curl -fsSL https://raw.githubusercontent.com/wadiobao/yard_inventory_drone/v0/scripts/setup_leet_robotics.sh | bash
+```
+Script tự động thực hiện trọn gói:
+- Clone (hoặc cập nhật) nhánh `v0` vào `~/ros2_ws/src/yard_inventory_drone`.
+- Cài `pydantic`, `mavsdk`, `PyYAML` qua `leet-add pip`.
+- Chạy 26 unit test (bao gồm kiểm chứng giải mã 24 ảnh texture AprilTag).
+- Build `colcon build --packages-select yard_inventory_drone`.
+- Tự cấu hình `source ~/ros2_ws/install/setup.bash` và `GZ_SIM_RESOURCE_PATH` vào `~/.bashrc`.
+- Chạy kiểm chứng `ros2 launch yard_inventory_drone yard_scan.launch.py dry_run:=true`.
+
+*(Tùy chọn xem trước trước khi cài: `curl -fsSL https://raw.githubusercontent.com/wadiobao/yard_inventory_drone/v0/scripts/setup_leet_robotics.sh | bash -s -- --dry-run-preview`)*
+
+### Bước 2.2: Cài thủ công (nếu không dùng script)
 ```bash
 mkdir -p ~/ros2_ws/src
 cd ~/ros2_ws/src
@@ -39,19 +54,19 @@ git clone -b v0 https://github.com/wadiobao/yard_inventory_drone.git
 cd ~/ros2_ws
 
 # Cài phụ thuộc Python nếu môi trường chưa có sẵn
-leet-add pip pydantic mavsdk
+leet-add pip pydantic mavsdk PyYAML
 
 rosdep install --from-paths src -y -i || true
 colcon build --packages-select yard_inventory_drone
 source install/setup.bash
 ```
 
-### Bước 2.2: Chạy thử không cần PX4 (Dry Run theo tuyến vẽ sẵn trên bản đồ `.sdf`)
+### Bước 2.3: Chạy thử không cần PX4 (Dry Run theo tuyến vẽ sẵn trên bản đồ `.sdf`)
 ```bash
 ros2 launch yard_inventory_drone yard_scan.launch.py dry_run:=true
 ```
 
-### Bước 2.3: Chạy toàn trình với Gazebo Harmonic + PX4 SITL
+### Bước 2.4: Chạy toàn trình với Gazebo Harmonic + PX4 SITL
 1. **Khởi chạy Gazebo Harmonic nạp bản đồ `yard_inventory_world.sdf` cùng PX4 SITL** (đảm bảo đường dẫn `GZ_SIM_RESOURCE_PATH` trỏ tới thư mục `worlds` để Gazebo đọc `textures/tag36h11_*.png`):
    ```bash
    WORLD_DIR=$(ros2 pkg prefix yard_inventory_drone)/share/yard_inventory_drone/worlds

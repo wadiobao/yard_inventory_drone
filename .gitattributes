@@ -1,0 +1,2 @@
+# Enforce LF line endings for shell scripts so Windows commits run cleanly on Linux / Leet Robotics
+*.sh text eol=lf
