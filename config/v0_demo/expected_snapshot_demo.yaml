@@ -1,0 +1,54 @@
+# Frozen GP Snapshot at Batch Open (prevents mid-batch drift, Case 19)
+batch_id: "BATCH-20261223-001"
+yard_id: "YARD_DEMO_A"
+locked_at: "2026-12-23T08:00:00Z"
+
+expected_vehicles:
+  - vin: "VIN-VF8-0001"
+    expected_slot_id: "A-01"
+    vehicle_type: "car"
+    plate: "30K-101.01"
+    apriltag_id: 101
+
+  - vin: "VIN-VF8-0002"
+    expected_slot_id: "A-02"
+    vehicle_type: "car"
+    plate: "30K-102.02"
+    apriltag_id: 102
+
+  - vin: "VIN-VF9-0003"
+    expected_slot_id: "A-03"
+    vehicle_type: "car"
+    plate: null
+    qr_code: "QR-VF9-0003"
+
+  - vin: "VIN-VFE-0004"
+    expected_slot_id: "A-04"
+    vehicle_type: "car"
+    plate: "30K-104.04"
+    apriltag_id: 104
+
+  - vin: "VIN-VF5-0005"
+    expected_slot_id: "B-01"
+    vehicle_type: "car"
+    plate: "30K-105.05"
+    apriltag_id: 105
+
+  - vin: "VIN-EVO-0101"
+    expected_slot_id: "M-01"
+    vehicle_type: "motorbike"
+    plate: "29E1-0101"
+    apriltag_id: 301
+
+  - vin: "VIN-EVO-0102"
+    expected_slot_id: "M-02"
+    vehicle_type: "motorbike"
+    plate: null
+    qr_code: "QR-EVO-0102"
+
+system_catalog:
+  - vin: "VIN-OTHER-201"
+    home_yard_id: "YARD_DEMO_B"
+    vehicle_type: "car"
+    plate: "30K-201.99"
+    apriltag_id: 201

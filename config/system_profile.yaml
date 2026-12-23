@@ -1,0 +1,56 @@
+# System hardware, RTK, battery, and KPI reference profile
+# Separated from yard_params.yaml so ROS 2 rclpy YAML parameter parsing remains strictly valid.
+
+drone_profile:
+  model: "DJI_Matrice_4E"
+  control_interface: "mobile_sdk"         # Or "px4_mavsdk" in Gazebo SITL
+  rtk_integrated: true
+
+camera:
+  sensor_type: "medium_tele"
+  resolution_mp: 48
+  focal_length_equiv_mm: 70.0
+  fov_deg: 35.0
+  capture_distance_m: 20.0
+  gimbal_pitch_deg: -45.0
+  expected_char_height_mm: 80.0
+  target_char_height_px: 32
+  retry_alternate_angles_on_occlusion: true
+
+positioning_rtk:
+  correction_mode: "NTRIP"
+  max_std_err_car_axis_m: 0.60
+  max_std_err_motorbike_axis_m: 0.15
+  assumed_parking_std_m: 0.20
+  require_rtk_fix_for_slot_assign: true
+
+battery_and_mission:
+  total_batteries: 3
+  multi_sortie_resume: true
+  rtl_reserve_battery_pct: 25.0
+  replan_return_if_blocked: true
+  planner_algorithm: "A_star_coverage"
+
+yard_layout:
+  demo_slots_per_yard: 60
+  stress_test_slots: 500
+  slot_size_car_m: [2.5, 5.0]
+  slot_size_motorbike_m: [1.0, 2.0]
+
+offline_and_logging:
+  local_storage_fields: ["image", "timestamp", "gps_rtk_coord", "camera_heading_deg"]
+  offline_sync_queue: true
+  deduplicate_uploads: true
+  flight_log_replay: true
+
+kpi_targets:
+  time_reduction_min_pct: 50.0
+  slot_coverage_min_pct: 95.0
+  ocr_car_min_pct: 95.0
+  ocr_motorbike_min_pct: 90.0
+  manual_check_max_pct: 10.0
+  false_wrong_yard_alert_max_pct: 5.0
+  slot_assignment_accuracy_min_pct: 95.0
+  duplicate_count_max_pct: 1.0
+  missing_precision_min_pct: 99.0
+  recall_missing_and_wrong_yard_min_pct: 95.0

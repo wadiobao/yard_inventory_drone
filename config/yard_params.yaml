@@ -1,10 +1,20 @@
+# ROS 2 Jazzy node parameters for yard_inventory_drone (v0 pre-mapped route)
+# Hardware, RTK, battery, and KPI specifications live in config/system_profile.yaml
+# so ROS 2 rclpy YAML parsing only sees valid node namespaces.
+
 mission_node:
   ros__parameters:
-    # Kết nối PX4 SITL mặc định trên Leet Robotics / Gazebo (đổi sang serial:///dev/ttyUSB0:921600 khi bay thật)
+    # PX4 SITL endpoint in Leet Robotics / Gazebo (use serial:///dev/ttyUSB0:921600 on real hardware)
     mavsdk_address: "udpin://0.0.0.0:14540"
     dry_run: false
-    # Tham số bay lưới PA2 (có thể hạ xuống 10.0m khi test nhanh trong Gazebo)
-    flight_altitude_m: 15.0
+    dry_run_time_scale: 0.2
+    # Preloaded map and pre-drawn route paths (injected by yard_scan.launch.py or overridden via CLI)
+    map_file: ""
+    route_file: ""
+    strict_route_validation: true
+    flight_log_path: "flight_log.json"
+    # Fallback lawnmower grid parameters when route_file is empty
+    flight_altitude_m: 12.0
     cruise_speed_mps: 3.0
     yard_width_m: 30.0
     yard_length_m: 40.0
@@ -14,15 +24,18 @@ mission_node:
 
 perception_node:
   ros__parameters:
-    # Topic ảnh camera từ Gazebo ros_gz_bridge hoặc drone thật
     camera_topic: "/camera/image_raw"
-    # Topic tọa độ drone (mặc định dùng topic do mission_node phát từ PX4 telemetry)
     pose_topic: "/yard_inventory/drone_pose"
     debug_image_topic: "/yard_inventory/debug_image"
-    # Từ điển AprilTag tích hợp sẵn trong OpenCV (DICT_APRILTAG_36h11 / DICT_APRILTAG_16h5)
+    # Preloaded yard map and frozen GP snapshot for slot assignment & 6-state reconciliation
+    map_file: ""
+    snapshot_file: ""
+    enable_apriltag: true
+    enable_qr: true
     apriltag_dict: "DICT_APRILTAG_36h11"
-    # Thông số quy chiếu Nadir (-90 độ)
+    # Nadir (-90 deg) camera projection parameters
     focal_length_px: 1100.0
     ground_elevation_m: 0.0
     vehicle_height_m: 1.3
     output_csv: "yard_inventory_results.csv"
+    reconciliation_output_json: "reconciliation_report.json"

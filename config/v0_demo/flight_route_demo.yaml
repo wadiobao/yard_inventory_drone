@@ -1,0 +1,72 @@
+# Pre-drawn Flight Route for YARD_DEMO_A (Local ENU meters, compass yaw deg)
+route_id: "ROUTE_DEMO_A_V0"
+yard_id: "YARD_DEMO_A"
+default_speed_mps: 3.0
+default_altitude_m: 12.0
+
+waypoints:
+  - wp_id: "WP-01"
+    east_m: 6.75
+    north_m: 9.5
+    alt_m: 12.0
+    yaw_deg: 0.0
+    gimbal_pitch_deg: -90.0
+    speed_mps: 3.0
+    action: "hover_capture"
+    hover_sec: 1.0
+    target_slots: ["A-01", "A-02"]
+
+  - wp_id: "WP-02"
+    east_m: 12.75
+    north_m: 9.5
+    alt_m: 12.0
+    yaw_deg: 0.0
+    gimbal_pitch_deg: -90.0
+    speed_mps: 3.0
+    action: "hover_capture"
+    hover_sec: 1.0
+    target_slots: ["A-03", "A-04"]
+
+  - wp_id: "WP-03"
+    east_m: 22.75
+    north_m: 8.0
+    alt_m: 12.0
+    yaw_deg: 0.0
+    gimbal_pitch_deg: -90.0
+    speed_mps: 2.5
+    action: "hover_capture"
+    hover_sec: 1.0
+    target_slots: ["M-01", "M-02", "M-03", "M-04"]
+
+  - wp_id: "WP-04"
+    east_m: 18.0
+    north_m: 14.25
+    alt_m: 12.0
+    yaw_deg: 0.0
+    gimbal_pitch_deg: -90.0
+    speed_mps: 3.0
+    action: "fly_through"
+    hover_sec: 0.0
+    target_slots: []
+
+  - wp_id: "WP-05"
+    east_m: 12.75
+    north_m: 19.5
+    alt_m: 12.0
+    yaw_deg: 0.0
+    gimbal_pitch_deg: -90.0
+    speed_mps: 3.0
+    action: "hover_capture"
+    hover_sec: 1.0
+    target_slots: ["B-03", "B-04"]
+
+  - wp_id: "WP-06"
+    east_m: 6.75
+    north_m: 19.5
+    alt_m: 12.0
+    yaw_deg: 0.0
+    gimbal_pitch_deg: -90.0
+    speed_mps: 3.0
+    action: "hover_capture"
+    hover_sec: 1.0
+    target_slots: ["B-01", "B-02"]

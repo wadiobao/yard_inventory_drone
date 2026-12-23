@@ -1,4 +1,4 @@
-"""Launch both yard perception and autonomous grid mission nodes."""
+"""Launch both yard perception and pre-mapped autonomous mission nodes."""
 
 import os
 from ament_index_python.packages import get_package_share_directory
@@ -11,11 +11,29 @@ from launch_ros.actions import Node
 def generate_launch_description() -> LaunchDescription:
     pkg_share = get_package_share_directory('yard_inventory_drone')
     default_params = os.path.join(pkg_share, 'config', 'yard_params.yaml')
+    default_map = os.path.join(pkg_share, 'config', 'v0_demo', 'yard_map_demo.yaml')
+    default_route = os.path.join(pkg_share, 'config', 'v0_demo', 'flight_route_demo.yaml')
+    default_snapshot = os.path.join(pkg_share, 'config', 'v0_demo', 'expected_snapshot_demo.yaml')
 
     dry_run_arg = DeclareLaunchArgument(
         'dry_run',
         default_value='false',
         description='Run waypoint simulation without connecting to PX4.',
+    )
+    map_file_arg = DeclareLaunchArgument(
+        'map_file',
+        default_value=default_map,
+        description='Preloaded YardMap YAML/JSON file.',
+    )
+    route_file_arg = DeclareLaunchArgument(
+        'route_file',
+        default_value=default_route,
+        description='Pre-drawn FlightRoute YAML/JSON file (empty string falls back to lawnmower grid).',
+    )
+    snapshot_file_arg = DeclareLaunchArgument(
+        'snapshot_file',
+        default_value=default_snapshot,
+        description='Frozen GP ExpectedSnapshot YAML/JSON file for 6-state reconciliation.',
     )
 
     perception_node = Node(
@@ -23,7 +41,13 @@ def generate_launch_description() -> LaunchDescription:
         executable='perception_node',
         name='perception_node',
         output='screen',
-        parameters=[default_params],
+        parameters=[
+            default_params,
+            {
+                'map_file': LaunchConfiguration('map_file'),
+                'snapshot_file': LaunchConfiguration('snapshot_file'),
+            },
+        ],
     )
 
     mission_node = Node(
@@ -31,7 +55,16 @@ def generate_launch_description() -> LaunchDescription:
         executable='mission_node',
         name='mission_node',
         output='screen',
-        parameters=[default_params, {'dry_run': LaunchConfiguration('dry_run')}],
+        parameters=[
+            default_params,
+            {
+                'dry_run': LaunchConfiguration('dry_run'),
+                'map_file': LaunchConfiguration('map_file'),
+                'route_file': LaunchConfiguration('route_file'),
+            },
+        ],
     )
 
-    return LaunchDescription([dry_run_arg, perception_node, mission_node])
+    return LaunchDescription(
+        [dry_run_arg, map_file_arg, route_file_arg, snapshot_file_arg, perception_node, mission_node]
+    )

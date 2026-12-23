@@ -1,0 +1,134 @@
+# Preloaded Yard Map for v0 Demo (Local ENU meters)
+# Origin metadata is preserved for future RTK/NTRIP WGS84 projection.
+yard_id: "YARD_DEMO_A"
+crs: "LOCAL_ENU"
+
+origin:
+  lat: 21.028511
+  lon: 105.804817
+  alt_m: 12.0
+
+home_position:
+  east_m: 3.0
+  north_m: 3.0
+  alt_m: 0.0
+  yaw_deg: 0.0
+
+boundary:
+  - { east_m: 0.0, north_m: 0.0 }
+  - { east_m: 34.0, north_m: 0.0 }
+  - { east_m: 34.0, north_m: 28.0 }
+  - { east_m: 0.0, north_m: 28.0 }
+
+slots:
+  # Car Row A (2.5m x 5.0m)
+  - slot_id: "A-01"
+    vehicle_type: "car"
+    polygon:
+      - { east_m: 4.0, north_m: 7.0 }
+      - { east_m: 6.5, north_m: 7.0 }
+      - { east_m: 6.5, north_m: 12.0 }
+      - { east_m: 4.0, north_m: 12.0 }
+  - slot_id: "A-02"
+    vehicle_type: "car"
+    polygon:
+      - { east_m: 7.0, north_m: 7.0 }
+      - { east_m: 9.5, north_m: 7.0 }
+      - { east_m: 9.5, north_m: 12.0 }
+      - { east_m: 7.0, north_m: 12.0 }
+  - slot_id: "A-03"
+    vehicle_type: "car"
+    polygon:
+      - { east_m: 10.0, north_m: 7.0 }
+      - { east_m: 12.5, north_m: 7.0 }
+      - { east_m: 12.5, north_m: 12.0 }
+      - { east_m: 10.0, north_m: 12.0 }
+  - slot_id: "A-04"
+    vehicle_type: "car"
+    polygon:
+      - { east_m: 13.0, north_m: 7.0 }
+      - { east_m: 15.5, north_m: 7.0 }
+      - { east_m: 15.5, north_m: 12.0 }
+      - { east_m: 13.0, north_m: 12.0 }
+
+  # Car Row B (2.5m x 5.0m)
+  - slot_id: "B-01"
+    vehicle_type: "car"
+    polygon:
+      - { east_m: 4.0, north_m: 17.0 }
+      - { east_m: 6.5, north_m: 17.0 }
+      - { east_m: 6.5, north_m: 22.0 }
+      - { east_m: 4.0, north_m: 22.0 }
+  - slot_id: "B-02"
+    vehicle_type: "car"
+    polygon:
+      - { east_m: 7.0, north_m: 17.0 }
+      - { east_m: 9.5, north_m: 17.0 }
+      - { east_m: 9.5, north_m: 22.0 }
+      - { east_m: 7.0, north_m: 22.0 }
+  - slot_id: "B-03"
+    vehicle_type: "car"
+    polygon:
+      - { east_m: 10.0, north_m: 17.0 }
+      - { east_m: 12.5, north_m: 17.0 }
+      - { east_m: 12.5, north_m: 22.0 }
+      - { east_m: 10.0, north_m: 22.0 }
+  - slot_id: "B-04"
+    vehicle_type: "car"
+    polygon:
+      - { east_m: 13.0, north_m: 17.0 }
+      - { east_m: 15.5, north_m: 17.0 }
+      - { east_m: 15.5, north_m: 22.0 }
+      - { east_m: 13.0, north_m: 22.0 }
+
+  # Motorbike Row M (1.0m x 2.0m)
+  - slot_id: "M-01"
+    vehicle_type: "motorbike"
+    polygon:
+      - { east_m: 20.0, north_m: 7.0 }
+      - { east_m: 21.0, north_m: 7.0 }
+      - { east_m: 21.0, north_m: 9.0 }
+      - { east_m: 20.0, north_m: 9.0 }
+  - slot_id: "M-02"
+    vehicle_type: "motorbike"
+    polygon:
+      - { east_m: 21.5, north_m: 7.0 }
+      - { east_m: 22.5, north_m: 7.0 }
+      - { east_m: 22.5, north_m: 9.0 }
+      - { east_m: 21.5, north_m: 9.0 }
+  - slot_id: "M-03"
+    vehicle_type: "motorbike"
+    polygon:
+      - { east_m: 23.0, north_m: 7.0 }
+      - { east_m: 24.0, north_m: 7.0 }
+      - { east_m: 24.0, north_m: 9.0 }
+      - { east_m: 23.0, north_m: 9.0 }
+  - slot_id: "M-04"
+    vehicle_type: "motorbike"
+    polygon:
+      - { east_m: 24.5, north_m: 7.0 }
+      - { east_m: 25.5, north_m: 7.0 }
+      - { east_m: 25.5, north_m: 9.0 }
+      - { east_m: 24.5, north_m: 9.0 }
+
+obstacles:
+  - zone_id: "OBS-SHED-1"
+    name: "Guard Canopy"
+    height_m: 4.5
+    safety_margin_m: 2.0
+    polygon:
+      - { east_m: 17.0, north_m: 13.0 }
+      - { east_m: 19.0, north_m: 13.0 }
+      - { east_m: 19.0, north_m: 15.5 }
+      - { east_m: 17.0, north_m: 15.5 }
+
+no_fly_zones:
+  - zone_id: "NFZ-TOWER-1"
+    name: "High Voltage Pole and Office Roof"
+    safety_margin_m: 3.0
+    max_altitude_m: null
+    polygon:
+      - { east_m: 27.0, north_m: 18.0 }
+      - { east_m: 32.0, north_m: 18.0 }
+      - { east_m: 32.0, north_m: 25.0 }
+      - { east_m: 27.0, north_m: 25.0 }
